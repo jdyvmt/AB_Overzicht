@@ -4,263 +4,508 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atheneum Brugge - Informatiescherm</title>
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS (enkel gebruikt voor het instellingenpaneel) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        ab: {
-                            ink: '#111927',
-                            teal: '#3c9ca8',
-                            tealDark: '#2f828d',
-                            tealSoft: '#eaf5f6',
-                            bg: '#EEF2F5',
-                            border: '#DCE3EA'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <style>
-        /* Volledige 16:9 viewport zonder enige scrollbalk */
+        /* =========================================================================
+           1. EXACT 1920x1080 TV VIEWPORT & HARDWARE SCALE-TO-FIT ARCHITECTUUR
+           ========================================================================= */
         * {
             box-sizing: border-box;
         }
+
         html, body {
             width: 100vw;
             height: 100vh;
             margin: 0;
             padding: 0;
             overflow: hidden;
-            background-color: #EEF2F5;
-            color: #111927;
+            background-color: #EBF0F5;
+            color: #12263A;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Hoofdraster: ~33% links, ~67% rechts met strakke 16px marges */
-        .tv-viewport {
-            width: 100vw;
-            height: 100vh;
-            padding: 16px;
-            display: grid;
-            grid-template-columns: 33fr 67fr;
-            gap: 16px;
+        /* Vast 1920x1080 canvas dat exact wordt geschaald naar de beschikbare schermruimte */
+        #tv-stage {
+            width: 1920px;
+            height: 1080px;
+            padding: 36px;
+            display: flex;
+            gap: 32px;
+            flex-shrink: 0;
+            transform-origin: center center;
+            will-change: transform;
+            background-color: #EBF0F5;
         }
 
-        /* Linkerkolom: 38% klok, 22% datum, 40% weer */
-        .col-left {
-            height: 100%;
-            min-height: 0;
-            display: grid;
-            grid-template-rows: 38fr 22fr 40fr;
-            gap: 16px;
+        /* =========================================================================
+           2. LINKERKOLOM (580px BREED: KLOK, DATUM, WEER)
+           ========================================================================= */
+        .tv-col-left {
+            width: 580px;
+            height: 1008px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
         }
 
-        /* Rechterkolom: 2/3 (67fr) activiteiten boven, 1/3 (33fr) berichten onder */
-        .col-right {
-            height: 100%;
-            min-height: 0;
-            display: grid;
-            grid-template-rows: 67fr 33fr;
-            gap: 16px;
+        .tv-card-clock {
+            height: 360px;
+            flex-shrink: 0;
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            border: 1px solid #DCE4EC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 32px;
         }
 
-        /* Schaalbare redactionele TV-typografie */
-        .clock-display {
-            font-size: clamp(5rem, 8.6vw, 11.5rem);
-            line-height: 0.9;
-            letter-spacing: -0.05em;
-        }
-        .date-display {
-            font-size: clamp(2.5rem, 4.15vw, 5.6rem);
-            line-height: 0.95;
-            letter-spacing: -0.035em;
-        }
-        .weather-day-label {
-            font-size: clamp(0.85rem, 1.05vw, 1.35rem);
-            letter-spacing: 0.1em;
-        }
-        .weather-temp-val {
-            font-size: clamp(2.2rem, 3.2vw, 4.2rem);
-            line-height: 0.95;
+        .tv-clock-text {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-size: 164px;
+            font-weight: 800;
+            color: #2B939F;
             letter-spacing: -0.04em;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            margin: 0;
         }
-        .weather-desc-text {
-            font-size: clamp(0.85rem, 1.02vw, 1.28rem);
-            line-height: 1.15;
+
+        .tv-card-date {
+            height: 220px;
+            flex-shrink: 0;
+            background-color: #2B939F;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 32px;
         }
-        .badge-day-num {
-            font-size: clamp(1.45rem, 2.05vw, 2.7rem);
-            line-height: 0.92;
-            letter-spacing: -0.04em;
+
+        .tv-date-text {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-size: 68px;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-transform: lowercase;
+            margin: 0;
         }
-        .badge-month-str {
-            font-size: clamp(0.68rem, 0.82vw, 1.02rem);
+
+        .tv-card-weather {
+            flex: 1;
+            min-height: 0;
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            border: 1px solid #DCE4EC;
+            padding: 28px 24px;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .tv-weather-half {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            padding: 4px 12px;
+        }
+
+        .tv-weather-divider {
+            width: 1px;
+            background-color: #E2E8F0;
+            margin: 8px 0;
+            flex-shrink: 0;
+        }
+
+        .tv-weather-label {
+            font-size: 20px;
+            font-weight: 700;
+            color: #64748B;
             letter-spacing: 0.08em;
-        }
-        .act-row-title {
-            font-size: clamp(1.1rem, 1.55vw, 2.05rem);
-            line-height: 1.15;
-            letter-spacing: -0.025em;
-            white-space: nowrap;
-        }
-        .act-countdown-pill {
-            font-size: clamp(0.75rem, 0.92vw, 1.15rem);
-            letter-spacing: 0.06em;
-        }
-        .msg-counter-label {
-            font-size: clamp(0.78rem, 0.92vw, 1.12rem);
-            letter-spacing: 0.04em;
-        }
-        .msg-title-text {
-            font-size: clamp(1.3rem, 1.85vw, 2.45rem);
-            line-height: 1.15;
-            letter-spacing: -0.025em;
-        }
-        .msg-body-text {
-            font-size: clamp(1.05rem, 1.42vw, 1.88rem);
-            line-height: 1.38;
+            text-transform: uppercase;
         }
 
-        .tabular-nums {
+        .tv-weather-temp {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            color: #12263A;
+            line-height: 1;
+            letter-spacing: -0.03em;
             font-variant-numeric: tabular-nums;
         }
 
-        .msg-fade {
-            transition: opacity 260ms ease-in-out;
+        .tv-weather-desc {
+            font-size: 20px;
+            font-weight: 600;
+            color: #475569;
+            line-height: 1.2;
+            margin-top: 6px;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* =========================================================================
+           3. RECHTERKOLOM (~1236px BREED: 2/3 ACTIVITEITEN, 1/3 BERICHT)
+           ========================================================================= */
+        .tv-col-right {
+            flex: 1;
+            min-width: 0;
+            height: 1008px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* Bovenste 2/3 (654px): Maximaal 6 activiteiten in vaste horizontalen rijen */
+        .tv-activities-section {
+            height: 654px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tv-act-row {
+            flex: 1;
+            max-height: 98px;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            border: 1px solid #DCE4EC;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .tv-act-row-empty {
+            flex: 1;
+            max-height: 98px;
+            background-color: rgba(255, 255, 255, 0.45);
+            border-radius: 20px;
+            border: 1px dashed #CBD5E1;
+        }
+
+        .tv-date-badge {
+            width: 84px;
+            height: 68px;
+            border-radius: 14px;
+            background-color: #F1F5F9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tv-date-badge.is-today {
+            background-color: #2B939F;
+        }
+
+        .tv-badge-day {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: #12263A;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tv-date-badge.is-today .tv-badge-day {
+            color: #FFFFFF;
+        }
+
+        .tv-badge-month {
+            font-size: 14px;
+            font-weight: 800;
+            color: #2B939F;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 3px;
+            line-height: 1;
+        }
+
+        .tv-date-badge.is-today .tv-badge-month {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .tv-act-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .tv-act-title-wrap {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .tv-act-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #12263A;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            white-space: nowrap;
+            margin: 0;
+        }
+
+        .tv-countdown-pill {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background-color: #EBF6F7;
+            color: #2B939F;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tv-countdown-pill.is-highlight {
+            background-color: #2B939F;
+            color: #FFFFFF;
+        }
+
+        /* Onderste 1/3 (~326px): Eén bericht per keer */
+        .tv-message-card {
+            flex: 1;
+            min-height: 0;
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            border: 1px solid #DCE4EC;
+            padding: 32px 36px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tv-msg-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-shrink: 0;
+        }
+
+        .tv-msg-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #12263A;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin: 0;
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tv-msg-counter-pill {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2B939F;
+            background-color: #EBF6F7;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tv-msg-body-wrap {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            margin-top: 14px;
+            overflow: hidden;
+        }
+
+        .tv-msg-body {
+            font-size: 24px;
+            font-weight: 500;
+            color: #334155;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .tv-msg-fade {
+            transition: opacity 240ms ease-in-out;
+        }
+
+        .tv-progress-track {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #EBF0F5;
+        }
+
+        .tv-progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #2B939F;
+        }
+
+        /* Subtiele instellingenknop rechtsboven buiten het geschaalde canvas */
+        #openSettingsBtn {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 40;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            background-color: #FFFFFF;
+            color: #12263A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.18;
+            transition: opacity 200ms ease, transform 200ms ease;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(18, 38, 58, 0.08);
+        }
+
+        #openSettingsBtn:hover,
+        #openSettingsBtn:focus {
+            opacity: 1;
+            transform: scale(1.04);
         }
     </style>
 </head>
-<body class="select-none font-sans">
+<body class="select-none">
 
-    <!-- Uiterst subtiele instellingenknop rechtsboven -->
+    <!-- Subtiele instellingenknop rechtsboven -->
     <button
         id="openSettingsBtn"
         type="button"
         title="Instellingen & Google Sheet koppelen"
         aria-label="Instellingen openen"
-        class="fixed top-2 right-2 z-40 w-8 h-8 rounded-lg bg-ab-ink/80 hover:bg-ab-ink text-white shadow-xs flex items-center justify-center opacity-10 hover:opacity-100 focus:opacity-100 transition-opacity duration-200 cursor-pointer"
     >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
     </button>
 
-    <!-- ==================== VOLLEDIG 16:9 TV-SCHERM ==================== -->
-    <main class="tv-viewport">
+    <!-- ==================== VAST 1920x1080 TV DESIGN CANVAS ==================== -->
+    <div id="tv-stage">
 
-        <!-- ==================== LINKERKOLOM (KLOK, DATUM, WEER) ==================== -->
-        <div class="col-left">
+        <!-- LINKERKOLOM: KLOK, DATUM, WEER -->
+        <div class="tv-col-left">
 
-            <!-- Blok 1 (38%): Helderwitte kaart met grote turkooizen tijd zonder seconden -->
-            <section class="rounded-2xl bg-white border border-ab-border flex items-center justify-center px-6">
-                <time id="clockHoursMinutes" class="clock-display font-display font-extrabold text-ab-teal tabular-nums">
-                    14:54
-                </time>
+            <!-- Bovenste kaart (360px): Grote turkooizen klok zonder seconden -->
+            <section class="tv-card-clock">
+                <time id="clockHoursMinutes" class="tv-clock-text">15:07</time>
             </section>
 
-            <!-- Blok 2 (22%): Turkooizen kaart met grote korte Nederlandse datum -->
-            <section class="rounded-2xl bg-ab-teal flex items-center justify-center px-6">
-                <p id="shortDateDisplay" class="date-display font-display font-extrabold text-white lowercase">
-                    woe 16 dec
-                </p>
+            <!-- Middelste kaart (220px): Turkooizen kaart met korte Nederlandse datum -->
+            <section class="tv-card-date">
+                <p id="shortDateDisplay" class="tv-date-text">woe 16 dec</p>
             </section>
 
-            <!-- Blok 3 (40%): Strakke witte weerkaart voor Vandaag & Morgen -->
-            <section class="rounded-2xl bg-white border border-ab-border px-5 py-4 flex items-stretch justify-between min-h-0">
-                <!-- Vandaag -->
-                <div class="flex-1 flex flex-col items-center justify-between py-1 px-2 text-center min-w-0">
-                    <span class="weather-day-label font-extrabold text-ab-ink uppercase">VANDAAG</span>
-                    <div id="weatherTodayIcon" class="flex items-center justify-center my-1"></div>
-                    <div class="flex flex-col items-center">
-                        <span id="weatherTodayTemp" class="weather-temp-val font-display font-extrabold text-ab-ink tabular-nums">10°</span>
-                        <span id="weatherTodayDesc" class="weather-desc-text font-semibold text-slate-500 mt-1 truncate max-w-full">Helder</span>
+            <!-- Onderste kaart (~372px): Weer voor Vandaag en Morgen -->
+            <section class="tv-card-weather">
+                <div class="tv-weather-half">
+                    <span class="tv-weather-label">VANDAAG</span>
+                    <div id="weatherTodayIcon"></div>
+                    <div>
+                        <div id="weatherTodayTemp" class="tv-weather-temp">10°</div>
+                        <div id="weatherTodayDesc" class="tv-weather-desc">Licht bewolkt</div>
                     </div>
                 </div>
 
-                <!-- Subtiele verticale scheidingslijn -->
-                <div class="w-px bg-ab-border my-1 shrink-0"></div>
+                <div class="tv-weather-divider"></div>
 
-                <!-- Morgen -->
-                <div class="flex-1 flex flex-col items-center justify-between py-1 px-2 text-center min-w-0">
-                    <span class="weather-day-label font-extrabold text-ab-ink uppercase">MORGEN</span>
-                    <div id="weatherTomorrowIcon" class="flex items-center justify-center my-1"></div>
-                    <div class="flex flex-col items-center">
-                        <span id="weatherTomorrowTemp" class="weather-temp-val font-display font-extrabold text-ab-ink tabular-nums">8°</span>
-                        <span id="weatherTomorrowDesc" class="weather-desc-text font-semibold text-slate-500 mt-1 truncate max-w-full">Lichte regen</span>
+                <div class="tv-weather-half">
+                    <span class="tv-weather-label">MORGEN</span>
+                    <div id="weatherTomorrowIcon"></div>
+                    <div>
+                        <div id="weatherTomorrowTemp" class="tv-weather-temp">8°</div>
+                        <div id="weatherTomorrowDesc" class="tv-weather-desc">Lichte regen</div>
                     </div>
                 </div>
             </section>
 
         </div>
 
-        <!-- ==================== RECHTERKOLOM (2/3 ACTIVITEITEN, 1/3 BERICHT) ==================== -->
-        <div class="col-right">
+        <!-- RECHTERKOLOM: 2/3 ACTIVITEITEN (MAX 6), 1/3 BERICHT (1 PER KEER) -->
+        <div class="tv-col-right">
 
-            <!-- Bovenste 2/3: Maximaal 6 eerstvolgende activiteiten onder elkaar in 6 gelijke rijen -->
-            <section id="activitiesList" class="grid grid-rows-6 gap-2.5 xl:gap-3 min-h-0">
-                <!-- Wordt dynamisch gevuld met max 6 rijen -->
+            <!-- Bovenste sectie (654px): Maximaal 6 eerstvolgende activiteiten onder elkaar -->
+            <section id="activitiesList" class="tv-activities-section">
+                <!-- Wordt dynamisch opgebouwd -->
             </section>
 
-            <!-- Onderste 1/3: Eén bericht per keer met teller "Bericht X van Y" en voortgangslijn -->
-            <section id="messageCard" class="group relative rounded-2xl bg-white border border-ab-border px-7 xl:px-10 py-5 xl:py-6 flex flex-col justify-between min-h-0 overflow-hidden">
-                <!-- Bovenste rij: Teller en subtiele handmatige navigatie bij hover -->
-                <div class="flex items-center justify-between gap-4 shrink-0">
-                    <div id="messageDots" class="flex items-center gap-1.5"></div>
-                    <div class="flex items-center gap-2.5 ml-auto">
-                        <button id="prevMsgBtn" type="button" aria-label="Vorig bericht" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-7 h-7 rounded-lg border border-ab-border text-slate-500 hover:text-ab-ink hover:bg-ab-bg flex items-center justify-center transition-opacity cursor-pointer">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                        </button>
-                        <span id="messageCounter" class="msg-counter-label font-bold text-slate-400 tabular-nums">
-                            Bericht 1 van 1
-                        </span>
-                        <button id="nextMsgBtn" type="button" aria-label="Volgend bericht" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-7 h-7 rounded-lg border border-ab-border text-slate-500 hover:text-ab-ink hover:bg-ab-bg flex items-center justify-center transition-opacity cursor-pointer">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                        </button>
+            <!-- Onderste sectie (~326px): Eén bericht per keer met "Bericht X van Y" -->
+            <section id="messageCard" class="tv-message-card">
+                <div id="messageInner" class="tv-msg-fade" style="display:flex;flex-direction:column;height:100%;">
+                    <div class="tv-msg-header">
+                        <h3 id="messageTitle" class="tv-msg-title">RAPPORT INDIENEN</h3>
+                        <span id="messageCounter" class="tv-msg-counter-pill">Bericht 1 van 1</span>
+                    </div>
+                    <div id="messageBodyWrap" class="tv-msg-body-wrap">
+                        <p id="messageBody" class="tv-msg-body">
+                            Geef je rapport af op het secretariaat, ten laatste op vrijdag 8 januari!
+                        </p>
                     </div>
                 </div>
 
-                <!-- Berichtinhoud -->
-                <div id="messageContent" class="msg-fade my-auto py-1 flex flex-col justify-center min-h-0">
-                    <!-- Wordt dynamisch gevuld -->
-                </div>
-
-                <!-- Strakke voortgangslijn onderaan de kaart -->
-                <div class="absolute bottom-0 left-0 right-0 h-1 bg-ab-bg">
-                    <div id="messageProgressBar" class="h-full bg-ab-teal w-0"></div>
+                <!-- 4px voortgangsbalk onderaan -->
+                <div id="messageProgressTrack" class="tv-progress-track">
+                    <div id="messageProgressBar" class="tv-progress-fill"></div>
                 </div>
             </section>
 
         </div>
 
-    </main>
+    </div>
 
     <!-- ==================== INSTELLINGEN & GOOGLE SHEET MODAL ==================== -->
     <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 select-auto">
-        <div class="bg-white border border-ab-border rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
 
-            <!-- Header -->
-            <div class="px-6 py-4 bg-ab-ink text-white flex items-center justify-between">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-[#12263A] text-white flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-ab-teal text-white flex items-center justify-center font-display font-extrabold text-sm">
+                    <div class="w-9 h-9 rounded-xl bg-[#2B939F] text-white flex items-center justify-center font-bold text-sm">
                         AB
                     </div>
                     <div>
                         <h2 class="text-base font-extrabold">Instellingen &amp; Google Sheets Koppeling</h2>
-                        <p class="text-xs text-slate-300">Koppel je Google Sheet (deel-URL of CSV-link), test de inhoud of kopieer de configuratie voor GitHub Pages.</p>
+                        <p class="text-xs text-slate-300">Koppel je Google Sheet, test de inhoud of kopieer de configuratie voor GitHub Pages.</p>
                     </div>
                 </div>
                 <button id="closeSettingsBtn" type="button" class="w-9 h-9 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer">
@@ -271,32 +516,34 @@
             </div>
 
             <!-- Tabs -->
-            <div class="px-6 pt-3 border-b border-ab-border flex gap-2 bg-ab-bg/60">
-                <button type="button" data-tab="sheet" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-ab-teal text-ab-ink bg-white cursor-pointer">
+            <div class="px-6 pt-3 border-b border-slate-200 flex gap-2 bg-slate-100/80">
+                <button type="button" data-tab="sheet" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-[#2B939F] text-[#12263A] bg-white cursor-pointer">
                     1. Google Sheet &amp; GitHub
                 </button>
-                <button type="button" data-tab="items" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-ab-ink cursor-pointer">
-                    2. Lokale items (zonder Sheet)
+                <button type="button" data-tab="items" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-[#12263A] cursor-pointer">
+                    2. Lokale demo-items
                 </button>
-                <button type="button" data-tab="weather" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-ab-ink cursor-pointer">
+                <button type="button" data-tab="weather" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-[#12263A] cursor-pointer">
                     3. Weer &amp; Wisselsnelheid
                 </button>
             </div>
 
-            <!-- Body -->
+            <!-- Modal Body -->
             <div class="p-6 overflow-y-auto flex-1 space-y-5">
 
                 <!-- TAB 1: GOOGLE SHEET -->
                 <div id="tab-sheet" class="tab-panel space-y-5">
-                    <div class="p-4 rounded-xl bg-ab-tealSoft border border-ab-teal/25 space-y-2.5">
-                        <h3 class="text-sm font-extrabold text-ab-ink">Kolomopbouw van je Google Sheet</h3>
+                    <div class="p-4 rounded-xl bg-[#EBF6F7] border border-[#2B939F]/30 space-y-2.5">
+                        <h3 class="text-sm font-extrabold text-[#12263A]">Kolomopbouw van je Google Sheet</h3>
                         <p class="text-xs text-slate-700 leading-relaxed">
-                            Gebruik 4 kolommen: <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Type</code>, <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Datum</code>, <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Titel</code> en <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Tekst</code>.
-                            Zorg dat de Sheet op <strong>Delen &rarr; Iedereen met de link kan bekijken</strong> staat (of via <em>Bestand &rarr; Delen &rarr; Publiceren op het web</em>). Zowel gewone browser-URL's als CSV-links werken direct.
+                            Gebruik 4 kolommen: <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Type</code> (<code class="font-mono">Activiteit</code> of <code class="font-mono">Bericht</code>),
+                            <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Datum</code> (<code class="font-mono">YYYY-MM-DD</code> of <code class="font-mono">DD/MM/YYYY</code>),
+                            <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Titel</code> en <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Tekst</code>.
+                            Zorg dat je Sheet gedeeld staat op <strong>Iedereen met de link kan bekijken</strong> of gepubliceerd is op het web.
                         </p>
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs bg-white rounded-lg overflow-hidden border border-ab-border">
-                                <thead class="bg-slate-100 text-ab-ink font-bold">
+                            <table class="w-full text-left text-xs bg-white rounded-lg overflow-hidden border border-slate-200">
+                                <thead class="bg-slate-100 text-[#12263A] font-bold">
                                     <tr>
                                         <th class="px-3 py-1.5">Kolom A (Type)</th>
                                         <th class="px-3 py-1.5">Kolom B (Datum)</th>
@@ -306,14 +553,14 @@
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 text-slate-700 font-mono text-[11px]">
                                     <tr>
-                                        <td class="px-3 py-1.5 font-bold text-ab-teal">Activiteit</td>
-                                        <td class="px-3 py-1.5">17-12-2026</td>
+                                        <td class="px-3 py-1.5 font-bold text-[#2B939F]">Activiteit</td>
+                                        <td class="px-3 py-1.5">2026-12-17</td>
                                         <td class="px-3 py-1.5">OUDERCONTACT RAPPORT EX1</td>
                                         <td class="px-3 py-1.5 text-slate-400">(leeg)</td>
                                     </tr>
                                     <tr>
-                                        <td class="px-3 py-1.5 font-bold text-ab-ink">Bericht</td>
-                                        <td class="px-3 py-1.5">08-01-2027</td>
+                                        <td class="px-3 py-1.5 font-bold text-[#12263A]">Bericht</td>
+                                        <td class="px-3 py-1.5">2027-01-08</td>
                                         <td class="px-3 py-1.5">RAPPORT INDIENEN</td>
                                         <td class="px-3 py-1.5">Geef je rapport af op het secretariaat...</td>
                                     </tr>
@@ -323,7 +570,7 @@
                     </div>
 
                     <div>
-                        <label for="inputSheetUrl" class="block text-sm font-bold text-ab-ink mb-1">
+                        <label for="inputSheetUrl" class="block text-sm font-bold text-[#12263A] mb-1">
                             Google Sheets Link (deel-URL of gepubliceerde CSV-link)
                         </label>
                         <div class="flex flex-col sm:flex-row gap-2">
@@ -331,9 +578,9 @@
                                 id="inputSheetUrl"
                                 type="url"
                                 placeholder="https://docs.google.com/spreadsheets/d/..."
-                                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-ab-ink focus:outline-hidden focus:border-ab-teal focus:ring-2 focus:ring-ab-teal/20"
+                                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A] focus:outline-hidden focus:border-[#2B939F]"
                             >
-                            <button id="testSheetBtn" type="button" class="px-4 py-2.5 rounded-xl bg-ab-ink hover:bg-slate-800 text-white text-sm font-bold shrink-0 transition-colors cursor-pointer">
+                            <button id="testSheetBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#12263A] hover:bg-slate-800 text-white text-sm font-bold shrink-0 transition-colors cursor-pointer">
                                 Test &amp; controleer link
                             </button>
                         </div>
@@ -341,51 +588,51 @@
                     </div>
 
                     <!-- GitHub Pages export blok -->
-                    <div class="pt-3 border-t border-ab-border space-y-2">
+                    <div class="pt-3 border-t border-slate-200 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <div>
-                                <h4 class="text-sm font-bold text-ab-ink">Vastzetten op GitHub Pages (voor Raspberry Pi)</h4>
+                                <h4 class="text-sm font-bold text-[#12263A]">Vastzetten op GitHub Pages (voor Raspberry Pi)</h4>
                                 <p class="text-xs text-slate-500">Kopieer dit blok en vervang <code class="font-mono">DEFAULT_CONFIG</code> bovenaan het script in <code class="font-mono">index.html</code>.</p>
                             </div>
-                            <button id="copyGithubConfigBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ab-teal hover:bg-ab-tealDark text-white text-xs font-bold transition-colors cursor-pointer shrink-0">
+                            <button id="copyGithubConfigBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#2B939F] hover:bg-[#237a84] text-white text-xs font-bold transition-colors cursor-pointer shrink-0">
                                 Kopieer codeblok
                             </button>
                         </div>
-                        <pre id="githubConfigPreview" class="p-3.5 rounded-xl bg-ab-ink text-slate-100 text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+                        <pre id="githubConfigPreview" class="p-3.5 rounded-xl bg-[#12263A] text-slate-100 text-xs font-mono overflow-x-auto leading-relaxed"></pre>
                     </div>
                 </div>
 
                 <!-- TAB 2: LOKALE ITEMS -->
                 <div id="tab-items" class="tab-panel hidden space-y-5">
                     <div id="activeSheetNotice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium">
-                        Er is momenteel een externe Google Sheet gekoppeld. Maak het linkveld op tabblad 1 leeg als je onderstaande lokale items op het scherm wilt tonen.
+                        Er is momenteel een externe Google Sheet gekoppeld. Maak het linkveld op tabblad 1 leeg om onderstaande lokale demo-items op het scherm te tonen.
                     </div>
 
-                    <div class="p-4 rounded-xl bg-ab-bg/60 border border-ab-border space-y-3">
-                        <h3 class="text-sm font-bold text-ab-ink">Nieuw lokaal item toevoegen</h3>
+                    <div class="p-4 rounded-xl bg-slate-100/80 border border-slate-200 space-y-3">
+                        <h3 class="text-sm font-bold text-[#12263A]">Nieuw lokaal item toevoegen</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Type</label>
-                                <select id="newItemType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-ab-ink">
+                                <select id="newItemType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-[#12263A]">
                                     <option value="Activiteit">Activiteit</option>
                                     <option value="Bericht">Bericht</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Datum (of einddatum)</label>
-                                <input id="newItemDate" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-ab-ink">
+                                <input id="newItemDate" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-[#12263A]">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Titel</label>
-                                <input id="newItemTitle" type="text" placeholder="Bijv. OUDERCONTACT RAPPORT EX1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-ab-ink">
+                                <input id="newItemTitle" type="text" placeholder="Bijv. OUDERCONTACT RAPPORT EX1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-[#12263A]">
                             </div>
                         </div>
                         <div id="newItemBodyRow" class="hidden">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Berichttekst</label>
-                            <textarea id="newItemText" rows="2" placeholder="Typ hier de boodschap voor leerlingen of collega's..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-ab-ink"></textarea>
+                            <textarea id="newItemText" rows="2" placeholder="Typ hier de boodschap voor leerlingen of collega's..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-[#12263A]"></textarea>
                         </div>
                         <div class="flex justify-end">
-                            <button id="addLocalItemBtn" type="button" class="px-4 py-2 rounded-xl bg-ab-teal hover:bg-ab-tealDark text-white text-xs font-bold transition-colors cursor-pointer">
+                            <button id="addLocalItemBtn" type="button" class="px-4 py-2 rounded-xl bg-[#2B939F] hover:bg-[#237a84] text-white text-xs font-bold transition-colors cursor-pointer">
                                 + Toevoegen
                             </button>
                         </div>
@@ -409,30 +656,30 @@
                         <div>
                             <label for="inputCityName" class="block text-xs font-bold text-slate-700 mb-1">Locatie (bijv. Brugge)</label>
                             <div class="flex gap-1.5">
-                                <input id="inputCityName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-ab-ink">
-                                <button id="geocodeCityBtn" type="button" title="Zoek coördinaten op plaatsnaam" class="px-3 py-2.5 rounded-xl bg-ab-ink hover:bg-slate-800 text-white text-xs font-bold shrink-0 cursor-pointer">
+                                <input id="inputCityName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
+                                <button id="geocodeCityBtn" type="button" title="Zoek coördinaten op plaatsnaam" class="px-3 py-2.5 rounded-xl bg-[#12263A] hover:bg-slate-800 text-white text-xs font-bold shrink-0 cursor-pointer">
                                     Zoek
                                 </button>
                             </div>
                         </div>
                         <div>
                             <label for="inputLat" class="block text-xs font-bold text-slate-700 mb-1">Breedtegraad (Latitude)</label>
-                            <input id="inputLat" type="number" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-ab-ink">
+                            <input id="inputLat" type="number" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
                         </div>
                         <div>
                             <label for="inputLon" class="block text-xs font-bold text-slate-700 mb-1">Lengtegraad (Longitude)</label>
-                            <input id="inputLon" type="number" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-ab-ink">
+                            <input id="inputLon" type="number" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-ab-border">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200">
                         <div>
                             <label for="inputRefreshMin" class="block text-xs font-bold text-slate-700 mb-1">Sheet verversing op achtergrond (minuten)</label>
-                            <input id="inputRefreshMin" type="number" min="1" max="60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-ab-ink">
+                            <input id="inputRefreshMin" type="number" min="1" max="60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
                         </div>
                         <div>
                             <label for="inputRotateSec" class="block text-xs font-bold text-slate-700 mb-1">Wisselsnelheid berichten (seconden)</label>
-                            <input id="inputRotateSec" type="number" min="3" max="120" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-ab-ink">
+                            <input id="inputRotateSec" type="number" min="3" max="120" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
                         </div>
                     </div>
                 </div>
@@ -441,8 +688,8 @@
                 <div id="modalToast" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold"></div>
             </div>
 
-            <!-- Footer -->
-            <div class="px-6 py-4 border-t border-ab-border bg-ab-bg/60 flex items-center justify-between gap-3">
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-200 bg-slate-100/80 flex items-center justify-between gap-3">
                 <button id="resetAllBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-white transition-colors cursor-pointer">
                     Herstel standaardwaarden
                 </button>
@@ -450,7 +697,7 @@
                     <button id="cancelSettingsBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-white transition-colors cursor-pointer">
                         Sluiten
                     </button>
-                    <button id="saveSettingsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-ab-teal hover:bg-ab-tealDark text-white text-sm font-bold transition-colors cursor-pointer">
+                    <button id="saveSettingsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#2B939F] hover:bg-[#237a84] text-white text-sm font-bold transition-colors cursor-pointer">
                         Opslaan &amp; toepassen
                     </button>
                 </div>
@@ -464,8 +711,6 @@
          * =========================================================================
          * DEFAULT_CONFIG — PLAK HIER JE GOOGLE SHEET LINK VOOR GITHUB PAGES
          * =========================================================================
-         * Ondersteunt zowel gewone Google Sheets deel-URL's (/edit?usp=sharing)
-         * als gepubliceerde CSV-links (/pub?output=csv).
          */
         const DEFAULT_CONFIG = {
             sheetUrl: '',
@@ -473,11 +718,38 @@
             weatherLat: 51.2093,
             weatherLon: 3.2247,
             sheetRefreshMinutes: 3,
-            messageRotateSeconds: 8
+            messageRotateSeconds: 10
         };
 
-        const STORAGE_CONFIG_KEY = 'ab_tv_editorial_config_v1';
-        const STORAGE_ITEMS_KEY  = 'ab_tv_editorial_items_v1';
+        const STORAGE_CONFIG_KEY = 'ab_tv_stage_config_v2';
+        const STORAGE_ITEMS_KEY  = 'ab_tv_stage_items_v2';
+
+        /**
+         * =========================================================================
+         * 1. HARDWARE SCALE-TO-FIT VOOR 1920x1080 TV STAGE
+         * =========================================================================
+         * Zorgt ervoor dat het vaste 1920x1080 ontwerp exact en zonder ooit af te
+         * snijden of te scrollen in elk tv-scherm, browservenster of OS-schaling
+         * (100%, 125%, 150%, 720p, 1080p, 4K) gecentreerd wordt weergegeven.
+         */
+        function scaleTvStage() {
+            const stage = document.getElementById('tv-stage');
+            if (!stage) return;
+
+            const vw = document.documentElement.clientWidth || window.innerWidth;
+            const vh = document.documentElement.clientHeight || window.innerHeight;
+            const scale = Math.min(vw / 1920, vh / 1080);
+
+            stage.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener('load', scaleTvStage);
+        window.addEventListener('resize', scaleTvStage);
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(scaleTvStage);
+            ro.observe(document.documentElement);
+        }
 
         (function () {
             function getOffsetISODate(daysOffset) {
@@ -570,7 +842,7 @@
 
             /**
              * =========================================================================
-             * FLEXIBELE DATUM-PARSER (ISO, EUROPESE NOTATIE & NEDERLANDSE MAANDNAMEN)
+             * 2. FLEXIBELE DATUM-PARSER (ISO, EUROPESE NOTATIE & NEDERLANDSE MAANDNAMEN)
              * =========================================================================
              */
             const MONTH_NAME_MAP = {
@@ -592,7 +864,7 @@
                 if (!raw) return null;
                 const clean = String(raw).trim().toLowerCase();
 
-                // 1. YYYY-MM-DD of YYYY/MM/DD
+                // YYYY-MM-DD of YYYY/MM/DD
                 const isoMatch = clean.match(/^(\d{4})[-\/\.](\d{1,2})[-\/\.](\d{1,2})$/);
                 if (isoMatch) {
                     const y = Number(isoMatch[1]);
@@ -602,7 +874,7 @@
                     return (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) ? dt : null;
                 }
 
-                // 2. DD/MM/YYYY of D-M-YYYY
+                // DD/MM/YYYY of D-M-YYYY
                 const euMatch = clean.match(/^(\d{1,2})[-\/\.](\d{1,2})[-\/\.](\d{2,4})$/);
                 if (euMatch) {
                     const d = Number(euMatch[1]);
@@ -613,15 +885,14 @@
                     return (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) ? dt : null;
                 }
 
-                // 3. Nederlandse tekstdatum: bv. "17 dec", "17 december", "8 januari 2027"
+                // Nederlandse tekstdatum: bv. "17 dec", "17 december", "8 januari 2027"
                 const nlTextMatch = clean.match(/^(?:[a-z]+\s+)?(\d{1,2})\s+([a-z]+)(?:\s+(\d{4}))?$/);
                 if (nlTextMatch) {
                     const d = Number(nlTextMatch[1]);
-                    const monthStr = nlTextMatch[2];
-                    const m = MONTH_NAME_MAP[monthStr];
+                    const m = MONTH_NAME_MAP[nlTextMatch[2]];
                     if (m !== undefined) {
                         const today = getTodayMidnight();
-                        let y = nlTextMatch[3] ? Number(nlTextMatch[3]) : today.getFullYear();
+                        const y = nlTextMatch[3] ? Number(nlTextMatch[3]) : today.getFullYear();
                         const dt = new Date(y, m, d);
                         if (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) {
                             return dt;
@@ -634,7 +905,7 @@
 
             /**
              * =========================================================================
-             * GOOGLE SHEETS URL-OMZETTER & CSV-PARSER
+             * 3. GOOGLE SHEETS URL-CONVERTER & CSV-PARSER
              * =========================================================================
              */
             function buildCandidateCsvUrls(rawUrl) {
@@ -784,7 +1055,7 @@
 
             /**
              * =========================================================================
-             * 1. KLOK (ZONDER SECONDEN) & KORTE NEDERLANDSE DATUM
+             * 4. KLOK (ZONDER SECONDEN) & KORTE NEDERLANDSE DATUM
              * =========================================================================
              */
             const SHORT_WEEKDAYS = ['zon', 'maa', 'din', 'woe', 'don', 'vrij', 'zat'];
@@ -811,7 +1082,7 @@
 
             /**
              * =========================================================================
-             * 2. WEERBERICHT VANDAAG & MORGEN (OPEN-METEO)
+             * 5. WEERBERICHT VANDAAG & MORGEN (84x84px SVG ICONEN + OPEN-METEO)
              * =========================================================================
              */
             function getWeatherInfo(code) {
@@ -819,7 +1090,7 @@
                     return {
                         desc: 'Zonnig',
                         svg: `
-                            <svg class="w-[62px] h-[62px] xl:w-[84px] xl:h-[84px]" viewBox="0 0 64 64" fill="none">
+                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
                                 <circle cx="32" cy="32" r="13.5" fill="#FBBF24"/>
                                 <g stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round">
                                     <line x1="32" y1="6" x2="32" y2="12"/>
@@ -838,7 +1109,7 @@
                     return {
                         desc: 'Licht bewolkt',
                         svg: `
-                            <svg class="w-[62px] h-[62px] xl:w-[84px] xl:h-[84px]" viewBox="0 0 64 64" fill="none">
+                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
                                 <circle cx="23" cy="23" r="10.5" fill="#FBBF24"/>
                                 <g stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round">
                                     <line x1="23" y1="6" x2="23" y2="10"/>
@@ -854,7 +1125,7 @@
                     return {
                         desc: 'Bewolkt',
                         svg: `
-                            <svg class="w-[62px] h-[62px] xl:w-[84px] xl:h-[84px]" viewBox="0 0 64 64" fill="none">
+                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
                                 <path d="M27 37h21a9 9 0 0 0 1.2-17.9A11.5 11.5 0 0 0 27.3 16 10 10 0 0 0 27 37Z" fill="#94A3B8"/>
                                 <path d="M17 48h26a10 10 0 0 0 1.4-19.9A13 13 0 0 0 19.5 25 11.5 11.5 0 0 0 17 48Z" fill="#CBD5E1"/>
                             </svg>`
@@ -864,7 +1135,7 @@
                     return {
                         desc: 'Mistig',
                         svg: `
-                            <svg class="w-[62px] h-[62px] xl:w-[84px] xl:h-[84px]" viewBox="0 0 64 64" fill="none">
+                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
                                 <path d="M18 37h26a9 9 0 0 0 1.2-17.9A11.5 11.5 0 0 0 23.3 16 10 10 0 0 0 18 37Z" fill="#CBD5E1"/>
                                 <g stroke="#64748B" stroke-width="3.5" stroke-linecap="round">
                                     <line x1="14" y1="43" x2="50" y2="43"/>
@@ -877,9 +1148,9 @@
                     return {
                         desc: 'Sneeuw',
                         svg: `
-                            <svg class="w-[62px] h-[62px] xl:w-[84px] xl:h-[84px]" viewBox="0 0 64 64" fill="none">
+                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
                                 <path d="M18 39h26a9 9 0 0 0 1.2-17.9A11.5 11.5 0 0 0 23.3 18 10 10 0 0 0 18 39Z" fill="#CBD5E1"/>
-                                <g fill="#3c9ca8">
+                                <g fill="#2B939F">
                                     <circle cx="22" cy="46" r="2.8"/>
                                     <circle cx="32" cy="49" r="2.8"/>
                                     <circle cx="42" cy="46" r="2.8"/>
@@ -893,7 +1164,7 @@
                     return {
                         desc: 'Onweer',
                         svg: `
-                            <svg class="w-[62px] h-[62px] xl:w-[84px] xl:h-[84px]" viewBox="0 0 64 64" fill="none">
+                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
                                 <path d="M18 38h26a9 9 0 0 0 1.2-17.9A11.5 11.5 0 0 0 23.3 17 10 10 0 0 0 18 38Z" fill="#64748B"/>
                                 <path d="M33 34l-6 12h7l-3 11 11-14h-7l3-9h-5Z" fill="#FBBF24"/>
                             </svg>`
@@ -902,10 +1173,10 @@
                 return {
                     desc: 'Regenbuien',
                     svg: `
-                        <svg class="w-[62px] h-[62px] xl:w-[84px] xl:h-[84px]" viewBox="0 0 64 64" fill="none">
+                        <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
                             <path d="M29 36h19a8.5 8.5 0 0 0 1.2-16.9A11 11 0 0 0 28.5 16.5 9.5 9.5 0 0 0 29 36Z" fill="#94A3B8"/>
                             <path d="M17 41h25a9.5 9.5 0 0 0 1.3-18.9A12 12 0 0 0 19.5 19.5 10.5 10.5 0 0 0 17 41Z" fill="#CBD5E1"/>
-                            <g stroke="#3c9ca8" stroke-width="3.2" stroke-linecap="round">
+                            <g stroke="#2B939F" stroke-width="3.2" stroke-linecap="round">
                                 <line x1="21" y1="46" x2="19" y2="53"/>
                                 <line x1="29" y1="46" x2="27" y2="53"/>
                                 <line x1="37" y1="46" x2="35" y2="53"/>
@@ -925,7 +1196,7 @@
                 const tomorrowDescEl = document.getElementById('weatherTomorrowDesc');
 
                 if (!todayIconEl.innerHTML.trim()) {
-                    const sunFallback = getWeatherInfo(0);
+                    const sunFallback = getWeatherInfo(1);
                     const rainFallback = getWeatherInfo(61);
                     todayIconEl.innerHTML = sunFallback.svg;
                     todayDescEl.textContent = sunFallback.desc;
@@ -963,7 +1234,7 @@
 
             /**
              * =========================================================================
-             * 3. RENDEREN VAN ACTIVITEITEN (MAX 6 RIJEN, AUTO-SCHALING) & BERICHTEN
+             * 6. ACTIVITEITEN (MAX 6 RIJEN, CHRONOLOGISCH, AUTO-FIT TITELS)
              * =========================================================================
              */
             function getCountdownLabel(targetDate, todayMidnight) {
@@ -976,22 +1247,22 @@
             }
 
             /**
-             * Zorgt ervoor dat geen enkele activiteittitel ooit wordt afgekapt met ellipsis:
-             * indien een titel breder is dan de beschikbare kolombreedte, wordt de
-             * font-size stapsgewijs verlaagd tot de volledige titel op 1 lijn past.
+             * Meet nauwkeurig de scrollWidth van elke activiteittitel binnen het 1920px stage
+             * en verlaagt de font-size stapsgewijs van 30px tot min. 18px zodat geen enkele
+             * titel ooit wordt afgekapt met ellipsis.
              */
             function fitActivityTitles() {
-                const titleEls = document.querySelectorAll('.act-row-title');
+                const titleEls = document.querySelectorAll('.tv-act-title');
                 titleEls.forEach(el => {
-                    // Reset eerst naar de standaard CSS-grootte
-                    el.style.fontSize = '';
+                    el.style.fontSize = '30px';
                     const container = el.parentElement;
                     if (!container) return;
 
-                    let currentSize = parseFloat(window.getComputedStyle(el).fontSize);
-                    const minSize = 14;
+                    let currentSize = 30;
+                    const minSize = 18;
+                    const maxWidth = container.clientWidth;
 
-                    while (el.scrollWidth > container.clientWidth && currentSize > minSize) {
+                    while (el.scrollWidth > maxWidth && currentSize > minSize) {
                         currentSize -= 1;
                         el.style.fontSize = `${currentSize}px`;
                     }
@@ -1001,26 +1272,25 @@
             function renderActivities() {
                 const listEl = document.getElementById('activitiesList');
                 const today = getTodayMidnight();
-
-                // Toon maximaal 6 eerstvolgende activiteiten onder elkaar
                 const visibleActivities = activeActivities.slice(0, 6);
 
                 if (visibleActivities.length === 0) {
                     listEl.innerHTML = `
-                        <div class="row-span-6 rounded-2xl bg-white border border-ab-border flex flex-col items-center justify-center p-8 text-center">
-                            <p class="msg-title-text font-display font-extrabold text-ab-ink uppercase">Geen komende activiteiten</p>
-                            <p class="msg-body-text text-slate-500 mt-1">Er staan momenteel geen toekomstige activiteiten gepland.</p>
+                        <div class="tv-act-row" style="flex:1;max-height:none;justify-content:center;text-align:center;">
+                            <div>
+                                <p class="tv-act-title" style="font-size:32px;">GEEN KOMENDE ACTIVITEITEN</p>
+                                <p style="font-size:22px;color:#64748B;margin:8px 0 0 0;">Er staan momenteel geen toekomstige activiteiten gepland.</p>
+                            </div>
                         </div>
                     `;
                     return;
                 }
 
-                // Bouw exact 6 rijen zodat alle rijen steeds dezelfde strakke hoogte behouden
                 const rowsHtml = [];
                 for (let i = 0; i < 6; i++) {
                     const act = visibleActivities[i];
                     if (!act) {
-                        rowsHtml.push(`<div class="rounded-xl bg-white/45 border border-ab-border/60 min-h-0"></div>`);
+                        rowsHtml.push(`<div class="tv-act-row-empty"></div>`);
                         continue;
                     }
 
@@ -1029,86 +1299,82 @@
                     const monthUpper = SHORT_MONTHS_UPPER[d.getMonth()];
                     const countdown = getCountdownLabel(d, today);
                     const isToday = countdown === 'VANDAAG';
-                    const isTomorrow = countdown === 'MORGEN';
-
-                    const badgeStyle = isToday
-                        ? 'bg-ab-teal text-white'
-                        : 'bg-ab-bg text-ab-ink border border-ab-border';
-
-                    const monthStyle = isToday
-                        ? 'text-white/90'
-                        : 'text-ab-teal';
-
-                    const pillStyle = isToday
-                        ? 'bg-ab-teal text-white'
-                        : isTomorrow
-                            ? 'bg-ab-tealSoft text-ab-tealDark border border-ab-teal/25'
-                            : 'bg-ab-bg text-slate-600';
+                    const isHighlight = isToday || countdown === 'MORGEN';
 
                     rowsHtml.push(`
-                        <article class="rounded-xl bg-white border border-ab-border px-3.5 xl:px-5 py-1.5 flex items-center justify-between gap-4 min-w-0 min-h-0">
-                            <div class="flex items-center gap-3.5 xl:gap-5 min-w-0 flex-1">
-                                <div class="w-12 h-12 xl:w-16 xl:h-16 rounded-xl ${badgeStyle} flex flex-col items-center justify-center shrink-0">
-                                    <span class="badge-day-num font-display font-extrabold tabular-nums">${dayNum}</span>
-                                    <span class="badge-month-str font-extrabold uppercase mt-0.5 ${monthStyle}">${monthUpper}</span>
-                                </div>
-                                <div class="min-w-0 flex-1 overflow-hidden">
-                                    <h3 class="act-row-title font-display font-extrabold text-ab-ink uppercase">
-                                        ${escapeHtml(act.title)}
-                                    </h3>
-                                </div>
+                        <article class="tv-act-row">
+                            <div class="tv-date-badge ${isToday ? 'is-today' : ''}">
+                                <span class="tv-badge-day">${dayNum}</span>
+                                <span class="tv-badge-month">${monthUpper}</span>
                             </div>
-                            <span class="act-countdown-pill font-extrabold uppercase px-3 py-1.5 rounded-lg shrink-0 tabular-nums ${pillStyle}">
-                                ${escapeHtml(countdown)}
-                            </span>
+                            <div class="tv-act-content">
+                                <div class="tv-act-title-wrap">
+                                    <h3 class="tv-act-title">${escapeHtml(act.title)}</h3>
+                                </div>
+                                <span class="tv-countdown-pill ${isHighlight ? 'is-highlight' : ''}">
+                                    ${escapeHtml(countdown)}
+                                </span>
+                            </div>
                         </article>
                     `);
                 }
 
                 listEl.innerHTML = rowsHtml.join('');
-
-                // Schaal eventuele extra lange titels zodat ze altijd 100% leesbaar zijn
-                requestAnimationFrame(fitActivityTitles);
+                fitActivityTitles();
             }
 
             /**
              * =========================================================================
-             * 4. RENDEREN VAN BERICHTEN (1 BERICHT PER KEER + "Bericht X van Y")
+             * 7. BERICHTEN (1 BERICHT PER KEER + AUTO-FIT + "Bericht X van Y")
              * =========================================================================
              */
+            function fitMessageBody() {
+                const bodyEl = document.getElementById('messageBody');
+                const wrapEl = document.getElementById('messageBodyWrap');
+                if (!bodyEl || !wrapEl) return;
+
+                bodyEl.style.fontSize = '24px';
+                let currentSize = 24;
+                const minSize = 16;
+
+                while (bodyEl.scrollHeight > wrapEl.clientHeight && currentSize > minSize) {
+                    currentSize -= 1;
+                    bodyEl.style.fontSize = `${currentSize}px`;
+                }
+            }
+
             function restartProgressBar() {
+                const track = document.getElementById('messageProgressTrack');
                 const bar = document.getElementById('messageProgressBar');
-                if (!bar) return;
+                if (!track || !bar) return;
 
                 bar.style.transition = 'none';
                 bar.style.width = '0%';
 
-                if (activeMessages.length <= 1) return;
+                if (activeMessages.length <= 1) {
+                    track.style.display = 'none';
+                    return;
+                }
 
-                // Forceer reflow om de CSS-transitie netjes opnieuw te starten
+                track.style.display = 'block';
                 void bar.offsetWidth;
                 bar.style.transition = `width ${config.messageRotateSeconds}s linear`;
                 bar.style.width = '100%';
             }
 
             function renderCurrentMessage(animate = false) {
-                const contentEl = document.getElementById('messageContent');
+                const innerEl = document.getElementById('messageInner');
+                const titleEl = document.getElementById('messageTitle');
+                const bodyEl = document.getElementById('messageBody');
                 const counterEl = document.getElementById('messageCounter');
-                const dotsEl = document.getElementById('messageDots');
-                const prevBtn = document.getElementById('prevMsgBtn');
-                const nextBtn = document.getElementById('nextMsgBtn');
 
                 const total = activeMessages.length;
 
                 if (total === 0) {
-                    counterEl.textContent = 'Geen berichten';
-                    dotsEl.innerHTML = '';
-                    prevBtn.classList.add('hidden');
-                    nextBtn.classList.add('hidden');
-                    contentEl.innerHTML = `
-                        <p class="msg-title-text font-display font-extrabold text-ab-ink uppercase">Geen actieve berichten</p>
-                        <p class="msg-body-text text-slate-500 mt-1">Er zijn momenteel geen mededelingen om weer te geven.</p>
-                    `;
+                    titleEl.textContent = 'GEEN ACTIEVE BERICHTEN';
+                    bodyEl.textContent = 'Er zijn momenteel geen mededelingen om weer te geven.';
+                    counterEl.textContent = 'Bericht 0 van 0';
+                    fitMessageBody();
                     restartProgressBar();
                     return;
                 }
@@ -1117,45 +1383,23 @@
                 if (currentMessageIndex < 0) currentMessageIndex = total - 1;
 
                 const msg = activeMessages[currentMessageIndex];
-                counterEl.textContent = `Bericht ${currentMessageIndex + 1} van ${total}`;
 
-                if (total > 1) {
-                    prevBtn.classList.remove('hidden');
-                    nextBtn.classList.remove('hidden');
-                    dotsEl.innerHTML = activeMessages.map((_, idx) => {
-                        const active = idx === currentMessageIndex;
-                        return `<button type="button" data-msg-idx="${idx}" aria-label="Bericht ${idx + 1}" class="${active ? 'w-6 h-2 rounded-full bg-ab-teal' : 'w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400'} transition-all cursor-pointer"></button>`;
-                    }).join('');
-
-                    dotsEl.querySelectorAll('button').forEach(btn => {
-                        btn.addEventListener('click', () => {
-                            currentMessageIndex = Number(btn.getAttribute('data-msg-idx'));
-                            renderCurrentMessage(true);
-                            resetMessageRotateTimer();
-                        });
-                    });
-                } else {
-                    prevBtn.classList.add('hidden');
-                    nextBtn.classList.add('hidden');
-                    dotsEl.innerHTML = '';
-                }
-
-                const injectHtml = () => {
-                    contentEl.innerHTML = `
-                        ${msg.title ? `<h3 class="msg-title-text font-display font-extrabold text-ab-ink uppercase">${escapeHtml(msg.title)}</h3>` : ''}
-                        ${msg.text ? `<p class="msg-body-text font-medium text-slate-700 mt-2 line-clamp-3">${escapeHtml(msg.text)}</p>` : ''}
-                    `;
+                const updateDom = () => {
+                    titleEl.textContent = msg.title || 'MEDEDELING';
+                    bodyEl.textContent = msg.text || '';
+                    counterEl.textContent = `Bericht ${currentMessageIndex + 1} van ${total}`;
+                    fitMessageBody();
                     restartProgressBar();
                 };
 
                 if (animate) {
-                    contentEl.style.opacity = '0.2';
+                    innerEl.style.opacity = '0.15';
                     setTimeout(() => {
-                        injectHtml();
-                        contentEl.style.opacity = '1';
-                    }, 180);
+                        updateDom();
+                        innerEl.style.opacity = '1';
+                    }, 220);
                 } else {
-                    injectHtml();
+                    updateDom();
                 }
             }
 
@@ -1205,14 +1449,14 @@
                     const sheetItems = await fetchGoogleSheetItems(rawUrl);
                     applyItemsToDashboard(sheetItems);
                 } catch (err) {
-                    console.warn('Fout bij ophalen Google Sheet, lokale items blijven zichtbaar:', err);
+                    console.warn('Fout bij ophalen Google Sheet, lokale items blijven actief:', err);
                     applyItemsToDashboard(localItems);
                 }
             }
 
             /**
              * =========================================================================
-             * 5. INSTELLINGENPANEEL (TANDWIEL RECHTSBOVEN)
+             * 8. INSTELLINGENPANEEL (TANDWIEL RECHTSBOVEN)
              * =========================================================================
              */
             function setupSettingsModal() {
@@ -1281,10 +1525,10 @@
                     localActivitiesList.innerHTML = acts.length === 0
                         ? '<p class="text-xs text-slate-400 italic">Geen lokale activiteiten.</p>'
                         : acts.map(it => `
-                            <div class="p-2.5 rounded-xl bg-ab-bg/60 border border-ab-border flex items-center justify-between gap-2">
+                            <div class="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 flex items-center justify-between gap-2">
                                 <div class="min-w-0">
-                                    <span class="text-[11px] font-mono font-bold text-ab-teal">${escapeHtml(it.date)}</span>
-                                    <p class="text-xs font-bold text-ab-ink truncate">${escapeHtml(it.title)}</p>
+                                    <span class="text-[11px] font-mono font-bold text-[#2B939F]">${escapeHtml(it.date)}</span>
+                                    <p class="text-xs font-bold text-[#12263A] truncate">${escapeHtml(it.title)}</p>
                                 </div>
                                 <button type="button" data-del-id="${escapeHtml(it.id)}" class="del-local-btn px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 cursor-pointer shrink-0">
                                     Verwijder
@@ -1295,9 +1539,9 @@
                     localMessagesList.innerHTML = msgs.length === 0
                         ? '<p class="text-xs text-slate-400 italic">Geen lokale berichten.</p>'
                         : msgs.map(it => `
-                            <div class="p-2.5 rounded-xl bg-ab-bg/60 border border-ab-border flex items-start justify-between gap-2">
+                            <div class="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 flex items-start justify-between gap-2">
                                 <div class="min-w-0">
-                                    <p class="text-xs font-bold text-ab-ink truncate">${escapeHtml(it.title)}</p>
+                                    <p class="text-xs font-bold text-[#12263A] truncate">${escapeHtml(it.title)}</p>
                                     <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">${escapeHtml(it.text)}</p>
                                     ${it.date ? `<span class="text-[10px] font-mono text-slate-400">Tot: ${escapeHtml(it.date)}</span>` : ''}
                                 </div>
@@ -1320,8 +1564,8 @@
                     tabButtons.forEach(btn => {
                         const active = btn.getAttribute('data-tab') === tabName;
                         btn.className = active
-                            ? 'settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-ab-teal text-ab-ink bg-white cursor-pointer'
-                            : 'settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-ab-ink cursor-pointer';
+                            ? 'settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-[#2B939F] text-[#12263A] bg-white cursor-pointer'
+                            : 'settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-[#12263A] cursor-pointer';
                     });
                     tabPanels.forEach(panel => {
                         panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
@@ -1414,7 +1658,7 @@
                         sheetTestStatus.textContent = `Verbonden! ${validActs} toekomstige activiteit(en) (van ${totalActs} in totaal) en ${msgCount} bericht(en) ingeladen.`;
                         sheetTestStatus.className = 'mt-2.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
                     } catch (err) {
-                        sheetTestStatus.textContent = `Koppeling mislukt: ${err.message} Controleer of de Sheet op "Iedereen met de link kan bekijken" staat.`;
+                        sheetTestStatus.textContent = `Koppeling mislukt: ${err.message}`;
                         sheetTestStatus.className = 'mt-2.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200';
                     }
                 });
@@ -1515,7 +1759,7 @@
 
             /**
              * =========================================================================
-             * 6. TIMERS & INITIALISATIE
+             * 9. TIMERS & INITIALISATIE
              * =========================================================================
              */
             function restartTimers() {
@@ -1528,20 +1772,8 @@
             }
 
             window.addEventListener('DOMContentLoaded', () => {
+                scaleTvStage();
                 setupSettingsModal();
-
-                document.getElementById('prevMsgBtn').addEventListener('click', () => {
-                    stepMessage(-1);
-                    resetMessageRotateTimer();
-                });
-                document.getElementById('nextMsgBtn').addEventListener('click', () => {
-                    stepMessage(1);
-                    resetMessageRotateTimer();
-                });
-
-                window.addEventListener('resize', () => {
-                    requestAnimationFrame(fitActivityTitles);
-                });
 
                 updateClockAndDate();
                 updateWeatherForecast();
