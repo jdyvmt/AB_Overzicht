@@ -4,54 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atheneum Brugge - Informatiescherm</title>
-    <!-- Tailwind CSS (gebruikt voor het instellingenpaneel) -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <style>
         /* =========================================================================
-           1. EXACT 1920x1080 TV VIEWPORT & HARDWARE SCALE-TO-FIT ARCHITECTUUR
+           1. STRIKTE 100vw x 100vh VIEWPORT & 1920x1080 TV STAGE SCHALING
            ========================================================================= */
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
         html, body {
+            position: fixed;
+            inset: 0;
             width: 100vw;
             height: 100vh;
             margin: 0;
             padding: 0;
             overflow: hidden;
-            background-color: #EEF2F6;
+            background-color: #EEF2F5;
             color: #0F172A;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            user-select: none;
         }
 
-        /* Vast 1920x1080 canvas dat exact wordt geschaald naar de beschikbare schermruimte */
+        /* Vast 1920x1080 ontwerpscherm, exact gecentreerd & geschaald via JS */
         #tv-stage {
+            position: absolute;
+            left: 50%;
+            top: 50%;
             width: 1920px;
             height: 1080px;
             padding: 36px;
             display: flex;
             gap: 32px;
-            flex-shrink: 0;
             transform-origin: center center;
+            transform: translate(-50%, -50%) scale(1);
             will-change: transform;
-            background-color: #EEF2F6;
+            background-color: #EEF2F5;
         }
 
         /* =========================================================================
-           2. LINKERKOLOM (580px BREED: KLOK, DATUM, WEER)
+           2. LINKERKOLOM (~32% = 588px BREED: KLOK, DATUM, WEER)
            ========================================================================= */
         .tv-col-left {
-            width: 580px;
+            width: 588px;
             height: 1008px;
             flex-shrink: 0;
             display: flex;
@@ -59,13 +60,14 @@
             gap: 28px;
         }
 
-        /* Klokkaart bovenaan (helderwit, turkooizen tekst zonder seconden) */
+        /* Bovenste kaart: Helderwit (#FFFFFF), grote turkooizen klok zonder seconden */
         .tv-card-clock {
-            height: 360px;
+            height: 364px;
             flex-shrink: 0;
             background-color: #FFFFFF;
             border-radius: 24px;
             border: 1px solid #DCE4EC;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -73,7 +75,7 @@
         }
 
         .tv-clock-text {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 168px;
             font-weight: 800;
             color: #2B939F;
@@ -83,12 +85,13 @@
             margin: 0;
         }
 
-        /* Datumkaart in het midden (turkoois #2B939F, grote witte tekst) */
+        /* Middelste kaart: Volle turkooizen achtergrond (#2B939F), grote witte datum */
         .tv-card-date {
             height: 224px;
             flex-shrink: 0;
             background-color: #2B939F;
             border-radius: 24px;
+            box-shadow: 0 4px 14px rgba(43, 147, 159, 0.18);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -96,8 +99,8 @@
         }
 
         .tv-date-text {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-            font-size: 74px;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 72px;
             font-weight: 800;
             color: #FFFFFF;
             letter-spacing: -0.02em;
@@ -107,13 +110,14 @@
             white-space: nowrap;
         }
 
-        /* Weerkaart onderaan (helderwit, VANDAAG en MORGEN naast elkaar) */
+        /* Onderste kaart: Helderwit (#FFFFFF), compact weerblok VANDAAG & MORGEN */
         .tv-card-weather {
             flex: 1;
             min-height: 0;
             background-color: #FFFFFF;
             border-radius: 24px;
             border: 1px solid #DCE4EC;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
             padding: 24px 20px;
             display: flex;
             align-items: stretch;
@@ -127,18 +131,18 @@
             align-items: center;
             justify-content: space-between;
             text-align: center;
-            padding: 4px 10px;
+            padding: 2px 10px;
         }
 
         .tv-weather-divider {
             width: 1px;
             background-color: #E2E8F0;
-            margin: 8px 0;
+            margin: 6px 0;
             flex-shrink: 0;
         }
 
         .tv-weather-label {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 800;
             color: #64748B;
             letter-spacing: 0.08em;
@@ -146,7 +150,7 @@
         }
 
         .tv-weather-temp {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 56px;
             font-weight: 800;
             color: #0F172A;
@@ -156,7 +160,7 @@
         }
 
         .tv-weather-desc {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 600;
             color: #475569;
             line-height: 1.2;
@@ -168,7 +172,7 @@
         }
 
         /* =========================================================================
-           3. RECHTERKOLOM (~1236px BREED: 2/3 ACTIVITEITEN, 1/3 BERICHT)
+           3. RECHTERKOLOM (~68% = 1228px BREED: 2/3 ACTIVITEITEN, 1/3 BERICHT)
            ========================================================================= */
         .tv-col-right {
             flex: 1;
@@ -179,41 +183,52 @@
             gap: 28px;
         }
 
-        /* Bovenste 2/3 (654px): Maximaal 6 activiteiten in strakke horizontale rijen */
-        .tv-activities-section {
+        /* Bovenste kaart (2/3 hoogte = 654px): Maximaal 6 activiteiten onder elkaar in rijen */
+        .tv-activities-card {
             height: 654px;
             flex-shrink: 0;
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            border: 1px solid #DCE4EC;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+            padding: 20px 32px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            justify-content: space-between;
+            overflow: hidden;
         }
 
         .tv-act-row {
-            flex: 1;
-            max-height: 98px;
-            background-color: #FFFFFF;
-            border-radius: 20px;
-            border: 1px solid #DCE4EC;
-            padding: 0 28px;
+            height: 94px;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             gap: 24px;
             min-width: 0;
+            border-bottom: 1px solid #EEF2F5;
+        }
+
+        .tv-act-row:last-child {
+            border-bottom: none;
         }
 
         .tv-act-row-empty {
-            flex: 1;
-            max-height: 98px;
-            background-color: rgba(255, 255, 255, 0.45);
-            border-radius: 20px;
-            border: 1px dashed #CBD5E1;
+            height: 94px;
+            flex-shrink: 0;
+            border-bottom: 1px solid #F8FAFC;
         }
 
+        .tv-act-row-empty:last-child {
+            border-bottom: none;
+        }
+
+        /* Lichtgrijze / turkoois getinte datumbadge links */
         .tv-date-badge {
-            width: 86px;
+            width: 82px;
             height: 70px;
             border-radius: 14px;
-            background-color: #F1F5F9;
+            background-color: #EEF6F7;
+            border: 1px solid #D5EAEC;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -223,11 +238,12 @@
 
         .tv-date-badge.is-today {
             background-color: #2B939F;
+            border-color: #2B939F;
         }
 
         .tv-badge-day {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-            font-size: 31px;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 30px;
             font-weight: 800;
             color: #0F172A;
             line-height: 1;
@@ -239,7 +255,7 @@
         }
 
         .tv-badge-month {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 800;
             color: #2B939F;
             letter-spacing: 0.08em;
@@ -252,23 +268,34 @@
             color: rgba(255, 255, 255, 0.92);
         }
 
-        .tv-act-content {
+        /* Aftellabel boven de activiteitstitel */
+        .tv-act-body {
             flex: 1;
             min-width: 0;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .tv-act-title-wrap {
-            flex: 1;
-            min-width: 0;
+            flex-direction: column;
+            justify-content: center;
             overflow: hidden;
         }
 
+        .tv-countdown-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #64748B;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tv-countdown-label.is-highlight {
+            color: #2B939F;
+            font-weight: 800;
+        }
+
         .tv-act-title {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 30px;
             font-weight: 700;
             color: #0F172A;
@@ -278,37 +305,27 @@
             margin: 0;
         }
 
-        .tv-countdown-pill {
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 8px 16px;
-            border-radius: 10px;
-            background-color: #EBF6F7;
-            color: #2B939F;
-            flex-shrink: 0;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .tv-countdown-pill.is-highlight {
-            background-color: #2B939F;
-            color: #FFFFFF;
-        }
-
-        /* Onderste 1/3 (~326px): Eén bericht per keer */
+        /* Onderste kaart (1/3 hoogte = ~326px): Eén bericht per keer */
         .tv-message-card {
             flex: 1;
             min-height: 0;
             background-color: #FFFFFF;
             border-radius: 24px;
             border: 1px solid #DCE4EC;
-            padding: 32px 36px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+            padding: 30px 36px;
             position: relative;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+        }
+
+        .tv-msg-fade {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: opacity 220ms ease-in-out;
         }
 
         .tv-msg-header {
@@ -320,7 +337,7 @@
         }
 
         .tv-msg-title {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 32px;
             font-weight: 800;
             color: #0F172A;
@@ -334,11 +351,11 @@
             text-overflow: ellipsis;
         }
 
-        .tv-msg-counter-pill {
+        .tv-msg-counter {
             font-size: 16px;
             font-weight: 700;
             color: #2B939F;
-            background-color: #EBF6F7;
+            background-color: #EEF6F7;
             padding: 8px 18px;
             border-radius: 9999px;
             flex-shrink: 0;
@@ -350,7 +367,7 @@
             min-height: 0;
             display: flex;
             align-items: center;
-            margin-top: 14px;
+            margin-top: 12px;
             overflow: hidden;
         }
 
@@ -363,17 +380,14 @@
             white-space: pre-line;
         }
 
-        .tv-msg-fade {
-            transition: opacity 240ms ease-in-out;
-        }
-
+        /* 4px turkooizen voortgangslijn onderaan de berichtenkaart */
         .tv-progress-track {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
             height: 4px;
-            background-color: #EEF2F6;
+            background-color: #EEF2F5;
         }
 
         .tv-progress-fill {
@@ -382,7 +396,9 @@
             background-color: #2B939F;
         }
 
-        /* Subtiele instellingenknop rechtsboven buiten het geschaalde canvas */
+        /* =========================================================================
+           4. SUBTIEL TANDWIEL & INSTELLINGENPANEEL (STRIKT DISPLAY: NONE GESLOTEN)
+           ========================================================================= */
         #openSettingsBtn {
             position: fixed;
             top: 14px;
@@ -397,7 +413,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0.16;
+            opacity: 0.14;
             transition: opacity 200ms ease, transform 200ms ease;
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
@@ -408,15 +424,237 @@
             opacity: 1;
             transform: scale(1.04);
         }
+
+        /* Overlay & Drawer: strikt display: none wanneer gesloten zodat niets uitsteekt */
+        #settingsOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background-color: rgba(15, 23, 42, 0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            user-select: auto;
+        }
+
+        #settingsOverlay.is-open {
+            display: flex;
+        }
+
+        .settings-modal {
+            width: 100%;
+            max-width: 720px;
+            max-height: 90vh;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            border: 1px solid #DCE4EC;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .settings-header {
+            padding: 18px 24px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .settings-header-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .settings-header-sub {
+            font-size: 12px;
+            color: #CBD5E1;
+            margin: 2px 0 0 0;
+        }
+
+        .settings-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .settings-close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .settings-body {
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .settings-field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .settings-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .settings-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .settings-sync-info {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748B;
+        }
+
+        .settings-input-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .settings-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            font-family: inherit;
+            font-size: 13px;
+            color: #0F172A;
+            background-color: #FFFFFF;
+        }
+
+        .settings-input:focus {
+            outline: none;
+            border-color: #2B939F;
+        }
+
+        .settings-grid-3 {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .settings-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .settings-hint {
+            font-size: 12px;
+            color: #64748B;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        .settings-status {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .settings-status.is-visible {
+            display: block;
+        }
+
+        .settings-status.is-ok {
+            background-color: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .settings-status.is-err {
+            background-color: #FEF2F2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        .settings-status.is-info {
+            background-color: #F1F5F9;
+            color: #334155;
+            border: 1px solid #CBD5E1;
+        }
+
+        .settings-footer {
+            padding: 16px 24px;
+            background-color: #F8FAFC;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .btn-dark {
+            background-color: #0F172A;
+            color: #FFFFFF;
+        }
+
+        .btn-dark:hover {
+            background-color: #1E293B;
+        }
+
+        .btn-primary {
+            background-color: #2B939F;
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: #237A84;
+        }
+
+        .btn-outline {
+            background-color: #FFFFFF;
+            border-color: #CBD5E1;
+            color: #334155;
+        }
+
+        .btn-outline:hover {
+            background-color: #F1F5F9;
+        }
     </style>
 </head>
-<body class="select-none">
+<body>
 
     <!-- Subtiele instellingenknop rechtsboven -->
     <button
         id="openSettingsBtn"
         type="button"
-        title="Instellingen & Google Sheet koppeling"
+        title="Instellingen & Google Sheets"
         aria-label="Instellingen openen"
     >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -425,23 +663,23 @@
         </svg>
     </button>
 
-    <!-- ==================== VAST 1920x1080 TV DESIGN CANVAS ==================== -->
-    <div id="tv-stage">
+    <!-- ==================== VAST 1920x1080 TV STAGE ==================== -->
+    <main id="tv-stage">
 
         <!-- LINKERKOLOM: KLOK, DATUM, WEER -->
         <div class="tv-col-left">
 
-            <!-- Bovenste kaart (360px): Grote turkooizen klok zonder seconden -->
+            <!-- Bovenste kaart: Grote turkooizen klok zonder seconden -->
             <section class="tv-card-clock">
-                <time id="clockHoursMinutes" class="tv-clock-text">--:--</time>
+                <time id="clockDisplay" class="tv-clock-text">--:--</time>
             </section>
 
-            <!-- Middelste kaart (224px): Turkooizen kaart met korte Nederlandse datum -->
+            <!-- Middelste kaart: Turkooizen kaart met korte Nederlandse datum -->
             <section class="tv-card-date">
-                <p id="shortDateDisplay" class="tv-date-text">--- -- ---</p>
+                <p id="dateDisplay" class="tv-date-text">--- -- ---</p>
             </section>
 
-            <!-- Onderste kaart: Weer voor Vandaag en Morgen -->
+            <!-- Onderste kaart: Weer voor VANDAAG en MORGEN -->
             <section class="tv-card-weather">
                 <div class="tv-weather-half">
                     <span class="tv-weather-label">VANDAAG</span>
@@ -466,29 +704,29 @@
 
         </div>
 
-        <!-- RECHTERKOLOM: 2/3 ACTIVITEITEN (MAX 6), 1/3 BERICHT (1 PER KEER) -->
+        <!-- RECHTERKOLOM: 2/3 ACTIVITEITEN (MAX 6 RIJEN), 1/3 BERICHT (1 PER KEER) -->
         <div class="tv-col-right">
 
-            <!-- Bovenste sectie (654px): Maximaal 6 eerstvolgende activiteiten onder elkaar -->
-            <section id="activitiesList" class="tv-activities-section">
-                <!-- Wordt dynamisch gevuld vanuit Google Sheets -->
+            <!-- Bovenste kaart (2/3 hoogte): Tot 6 activiteiten in rijen -->
+            <section id="activitiesCard" class="tv-activities-card">
+                <!-- Dynamisch gevuld vanuit Google Sheets -->
             </section>
 
-            <!-- Onderste sectie (~326px): Eén bericht per keer met "Bericht X van Y" -->
-            <section id="messageCard" class="tv-message-card">
-                <div id="messageInner" class="tv-msg-fade" style="display:flex;flex-direction:column;height:100%;">
+            <!-- Onderste kaart (1/3 hoogte): 1 actief bericht per keer -->
+            <section class="tv-message-card">
+                <div id="messageInner" class="tv-msg-fade">
                     <div class="tv-msg-header">
-                        <h3 id="messageTitle" class="tv-msg-title">GEGEVENS LADEN...</h3>
-                        <span id="messageCounter" class="tv-msg-counter-pill">Bericht 0 van 0</span>
+                        <h2 id="messageTitle" class="tv-msg-title">GEGEVENS LADEN...</h2>
+                        <span id="messageCounter" class="tv-msg-counter">Bericht 0 van 0</span>
                     </div>
                     <div id="messageBodyWrap" class="tv-msg-body-wrap">
                         <p id="messageBody" class="tv-msg-body">
-                            Even geduld, het overzicht wordt opgehaald vanuit Google Sheets.
+                            Even geduld, de activiteiten en berichten worden opgehaald uit Google Sheets.
                         </p>
                     </div>
                 </div>
 
-                <!-- 4px voortgangsbalk onderaan -->
+                <!-- 4px voortgangslijn onderaan -->
                 <div id="messageProgressTrack" class="tv-progress-track">
                     <div id="messageProgressBar" class="tv-progress-fill"></div>
                 </div>
@@ -496,113 +734,82 @@
 
         </div>
 
-    </div>
+    </main>
 
-    <!-- ==================== INSTELLINGEN & GOOGLE SHEET MODAL ==================== -->
-    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 select-auto">
-        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh]">
-
-            <!-- Modal Header -->
-            <div class="px-6 py-4 bg-[#0F172A] text-white flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-[#2B939F] text-white flex items-center justify-center font-bold text-sm">
-                        AB
-                    </div>
-                    <div>
-                        <h2 class="text-base font-extrabold">Instellingen &amp; Google Sheets Koppeling</h2>
-                        <p class="text-xs text-slate-300">Beheer de Sheet-URL, weerlocatie en wisselsnelheid.</p>
-                    </div>
+    <!-- ==================== INSTELLINGEN OVERLAY (DISPLAY: NONE GESLOTEN) ==================== -->
+    <div id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+        <div class="settings-modal">
+            <div class="settings-header">
+                <div>
+                    <h2 id="settingsModalTitle" class="settings-header-title">Instellingen &amp; Google Sheets</h2>
+                    <p class="settings-header-sub">Beheer de Sheet-URL, weerlocatie en wisselsnelheid.</p>
                 </div>
-                <button id="closeSettingsBtn" type="button" class="w-9 h-9 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <button id="closeSettingsBtn" type="button" class="settings-close-btn" aria-label="Sluiten">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                     </svg>
                 </button>
             </div>
 
-            <!-- Modal Body -->
-            <div class="p-6 overflow-y-auto flex-1 space-y-6">
-
-                <!-- Google Sheet URL -->
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <label for="inputSheetUrl" class="block text-sm font-bold text-[#0F172A]">
-                            Google Sheets CSV-Link
-                        </label>
-                        <span id="lastSyncBadge" class="text-xs font-semibold text-slate-500">Nog niet gesynchroniseerd</span>
+            <div class="settings-body">
+                <!-- Google Sheets URL -->
+                <div class="settings-field-group">
+                    <div class="settings-label-row">
+                        <label for="inputSheetUrl" class="settings-label">Google Sheets CSV-URL</label>
+                        <span id="lastSyncInfo" class="settings-sync-info">Nog niet gesynchroniseerd</span>
                     </div>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input
-                            id="inputSheetUrl"
-                            type="url"
-                            placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
-                            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#0F172A] focus:outline-hidden focus:border-[#2B939F]"
-                        >
-                        <button id="testSheetBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-sm font-bold shrink-0 transition-colors cursor-pointer">
-                            Test verbinding
-                        </button>
+                    <div class="settings-input-row">
+                        <input id="inputSheetUrl" type="url" class="settings-input" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+                        <button id="testSheetBtn" type="button" class="btn btn-dark">Test koppeling</button>
                     </div>
-                    <p class="text-xs text-slate-500">
-                        Kolommen: <code class="font-mono font-bold text-slate-700">Type</code> (<code class="font-mono">Activiteit</code> of <code class="font-mono">Bericht</code>),
-                        <code class="font-mono font-bold text-slate-700">Datum</code>,
-                        <code class="font-mono font-bold text-slate-700">Titel</code>,
-                        <code class="font-mono font-bold text-slate-700">Tekst</code>.
+                    <p class="settings-hint">
+                        Kolommen: <strong>Type</strong> (Activiteit of Bericht), <strong>Datum</strong> (YYYY-MM-DD of DD/MM/YYYY), <strong>Titel</strong>, <strong>Tekst</strong>.
                     </p>
-                    <div id="sheetTestStatus" class="hidden text-xs font-semibold px-3.5 py-2.5 rounded-xl"></div>
+                    <div id="sheetStatusBox" class="settings-status"></div>
                 </div>
 
                 <!-- Weerlocatie -->
-                <div class="pt-4 border-t border-slate-200 space-y-3">
-                    <h3 class="text-sm font-bold text-[#0F172A]">Weerlocatie (Open-Meteo)</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="settings-field-group">
+                    <span class="settings-label">Weerlocatie (Open-Meteo)</span>
+                    <div class="settings-grid-3">
                         <div>
-                            <label for="inputCityName" class="block text-xs font-semibold text-slate-600 mb-1">Plaatsnaam</label>
-                            <div class="flex gap-1.5">
-                                <input id="inputCityName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
-                                <button id="geocodeCityBtn" type="button" title="Zoek coördinaten" class="px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold shrink-0 cursor-pointer">
-                                    Zoek
-                                </button>
+                            <label for="inputCityName" class="settings-hint">Plaatsnaam</label>
+                            <div class="settings-input-row" style="margin-top:4px;">
+                                <input id="inputCityName" type="text" class="settings-input">
+                                <button id="searchCityBtn" type="button" class="btn btn-dark">Zoek</button>
                             </div>
                         </div>
                         <div>
-                            <label for="inputLat" class="block text-xs font-semibold text-slate-600 mb-1">Breedtegraad (Latitude)</label>
-                            <input id="inputLat" type="number" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
+                            <label for="inputLat" class="settings-hint">Breedtegraad (Lat)</label>
+                            <input id="inputLat" type="number" step="any" class="settings-input" style="margin-top:4px;">
                         </div>
                         <div>
-                            <label for="inputLon" class="block text-xs font-semibold text-slate-600 mb-1">Lengtegraad (Longitude)</label>
-                            <input id="inputLon" type="number" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
+                            <label for="inputLon" class="settings-hint">Lengtegraad (Lon)</label>
+                            <input id="inputLon" type="number" step="any" class="settings-input" style="margin-top:4px;">
                         </div>
                     </div>
                 </div>
 
-                <!-- Timers -->
-                <div class="pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="inputRefreshMin" class="block text-xs font-bold text-slate-700 mb-1">Sheet verversing (minuten)</label>
-                        <input id="inputRefreshMin" type="number" min="1" max="60" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
+                <!-- Verversing & Wisselsnelheid -->
+                <div class="settings-grid-2">
+                    <div class="settings-field-group">
+                        <label for="inputRefreshMin" class="settings-label">Achtergrondverversing (minuten)</label>
+                        <input id="inputRefreshMin" type="number" min="1" max="60" class="settings-input">
                     </div>
-                    <div>
-                        <label for="inputRotateSec" class="block text-xs font-bold text-slate-700 mb-1">Wisselsnelheid berichten (seconden)</label>
-                        <input id="inputRotateSec" type="number" min="3" max="120" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
+                    <div class="settings-field-group">
+                        <label for="inputRotateSec" class="settings-label">Wisselsnelheid berichten (seconden)</label>
+                        <input id="inputRotateSec" type="number" min="3" max="120" class="settings-input">
                     </div>
                 </div>
 
-                <!-- Feedbackmelding -->
-                <div id="modalToast" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold"></div>
+                <div id="modalFeedbackBox" class="settings-status"></div>
             </div>
 
-            <!-- Modal Footer -->
-            <div class="px-6 py-4 border-t border-slate-200 bg-slate-100/80 flex items-center justify-between gap-3">
-                <button id="resetAllBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-white transition-colors cursor-pointer">
-                    Herstel standaard Sheet-link
-                </button>
-                <div class="flex items-center gap-2.5">
-                    <button id="cancelSettingsBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-white transition-colors cursor-pointer">
-                        Sluiten
-                    </button>
-                    <button id="saveSettingsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#2B939F] hover:bg-[#237a84] text-white text-sm font-bold transition-colors cursor-pointer">
-                        Opslaan &amp; toepassen
-                    </button>
+            <div class="settings-footer">
+                <button id="resetConfigBtn" type="button" class="btn btn-outline">Herstel standaardwaarden</button>
+                <div style="display:flex;gap:8px;">
+                    <button id="cancelSettingsBtn" type="button" class="btn btn-outline">Sluiten</button>
+                    <button id="saveSettingsBtn" type="button" class="btn btn-primary">Opslaan &amp; toepassen</button>
                 </div>
             </div>
         </div>
@@ -624,44 +831,41 @@
             messageRotateSeconds: 10
         };
 
-        const STORAGE_CONFIG_KEY = 'ab_tv_stage_config_v3';
+        const STORAGE_KEY = 'ab_tv_display_config_v4';
 
         /**
          * =========================================================================
-         * 1. HARDWARE SCALE-TO-FIT VOOR 1920x1080 TV STAGE
+         * 1. EXACTE 1920x1080 TV-STAGE SCHALING & CENTRERING
          * =========================================================================
          */
         function scaleTvStage() {
             const stage = document.getElementById('tv-stage');
             if (!stage) return;
 
-            const vw = document.documentElement.clientWidth || window.innerWidth;
-            const vh = document.documentElement.clientHeight || window.innerHeight;
-            const scale = Math.min(vw / 1920, vh / 1080);
-
-            stage.style.transform = `scale(${scale})`;
+            const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
         }
 
         window.addEventListener('load', scaleTvStage);
         window.addEventListener('resize', scaleTvStage);
 
-        if (typeof ResizeObserver !== 'undefined') {
-            const ro = new ResizeObserver(scaleTvStage);
-            ro.observe(document.documentElement);
-        }
-
         (function () {
             function loadConfig() {
                 try {
-                    const saved = localStorage.getItem(STORAGE_CONFIG_KEY);
-                    if (!saved) return { ...DEFAULT_CONFIG };
-                    const parsed = JSON.parse(saved);
-                    const savedUrl = typeof parsed.sheetUrl === 'string' ? parsed.sheetUrl.trim() : '';
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return { ...DEFAULT_CONFIG };
+                    const parsed = JSON.parse(raw);
                     return {
-                        sheetUrl: savedUrl || DEFAULT_CONFIG.sheetUrl,
+                        sheetUrl: (typeof parsed.sheetUrl === 'string' && parsed.sheetUrl.trim())
+                            ? parsed.sheetUrl.trim()
+                            : DEFAULT_CONFIG.sheetUrl,
                         weatherCity: parsed.weatherCity || DEFAULT_CONFIG.weatherCity,
-                        weatherLat: Number.isFinite(Number(parsed.weatherLat)) ? Number(parsed.weatherLat) : DEFAULT_CONFIG.weatherLat,
-                        weatherLon: Number.isFinite(Number(parsed.weatherLon)) ? Number(parsed.weatherLon) : DEFAULT_CONFIG.weatherLon,
+                        weatherLat: Number.isFinite(Number(parsed.weatherLat))
+                            ? Number(parsed.weatherLat)
+                            : DEFAULT_CONFIG.weatherLat,
+                        weatherLon: Number.isFinite(Number(parsed.weatherLon))
+                            ? Number(parsed.weatherLon)
+                            : DEFAULT_CONFIG.weatherLon,
                         sheetRefreshMinutes: Math.max(1, Number(parsed.sheetRefreshMinutes) || DEFAULT_CONFIG.sheetRefreshMinutes),
                         messageRotateSeconds: Math.max(3, Number(parsed.messageRotateSeconds) || DEFAULT_CONFIG.messageRotateSeconds)
                     };
@@ -674,14 +878,14 @@
             let activeActivities = [];
             let activeMessages = [];
             let currentMessageIndex = 0;
-            let lastSuccessfulSyncTime = null;
+            let lastSyncDate = null;
 
             let sheetRefreshTimer = null;
             let messageRotateTimer = null;
 
-            function escapeHtml(str) {
-                if (str === null || str === undefined) return '';
-                return String(str)
+            function escapeHtml(value) {
+                if (value === null || value === undefined) return '';
+                return String(value)
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;')
@@ -696,10 +900,10 @@
 
             /**
              * =========================================================================
-             * 2. FLEXIBELE DATUM-PARSER (ISO, EUROPESE NOTATIE & NEDERLANDSE MAANDNAMEN)
+             * 2. DATUM-PARSER (YYYY-MM-DD, DD/MM/YYYY & NEDERLANDSE MAANDNAMEN)
              * =========================================================================
              */
-            const MONTH_NAME_MAP = {
+            const MONTH_NAMES = {
                 'jan': 0, 'januari': 0,
                 'feb': 1, 'februari': 1,
                 'mrt': 2, 'maart': 2,
@@ -718,7 +922,7 @@
                 if (!raw) return null;
                 const clean = String(raw).trim().toLowerCase();
 
-                // YYYY-MM-DD of YYYY/MM/DD
+                // ISO: YYYY-MM-DD of YYYY/MM/DD
                 const isoMatch = clean.match(/^(\d{4})[-\/\.](\d{1,2})[-\/\.](\d{1,2})$/);
                 if (isoMatch) {
                     const y = Number(isoMatch[1]);
@@ -728,7 +932,7 @@
                     return (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) ? dt : null;
                 }
 
-                // DD/MM/YYYY of D-M-YYYY
+                // Europees: DD/MM/YYYY of D-M-YYYY
                 const euMatch = clean.match(/^(\d{1,2})[-\/\.](\d{1,2})[-\/\.](\d{2,4})$/);
                 if (euMatch) {
                     const d = Number(euMatch[1]);
@@ -739,14 +943,13 @@
                     return (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) ? dt : null;
                 }
 
-                // Nederlandse tekstdatum: bv. "17 dec", "17 december", "8 januari 2027"
-                const nlTextMatch = clean.match(/^(?:[a-z]+\s+)?(\d{1,2})\s+([a-z]+)(?:\s+(\d{4}))?$/);
-                if (nlTextMatch) {
-                    const d = Number(nlTextMatch[1]);
-                    const m = MONTH_NAME_MAP[nlTextMatch[2]];
+                // Nederlandse tekstnotatie: bv. "17 dec" of "17 december 2026"
+                const nlMatch = clean.match(/^(?:[a-z]+\s+)?(\d{1,2})\s+([a-z]+)(?:\s+(\d{4}))?$/);
+                if (nlMatch) {
+                    const d = Number(nlMatch[1]);
+                    const m = MONTH_NAMES[nlMatch[2]];
                     if (m !== undefined) {
-                        const today = getTodayMidnight();
-                        const y = nlTextMatch[3] ? Number(nlTextMatch[3]) : today.getFullYear();
+                        const y = nlMatch[3] ? Number(nlMatch[3]) : getTodayMidnight().getFullYear();
                         const dt = new Date(y, m, d);
                         if (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) {
                             return dt;
@@ -759,7 +962,7 @@
 
             /**
              * =========================================================================
-             * 3. GOOGLE SHEETS URL-CONVERTER & ROBUUSTE CSV-PARSER
+             * 3. GOOGLE SHEETS CSV OPHALEN & PARSEN
              * =========================================================================
              */
             function buildCandidateCsvUrls(rawUrl) {
@@ -767,7 +970,6 @@
                 if (!url) return [];
 
                 const candidates = [];
-
                 if (/output=csv|format=csv|tqx=out:csv/i.test(url)) {
                     candidates.push(url);
                 }
@@ -800,12 +1002,10 @@
                 const rows = [];
                 if (!csvText || !csvText.trim()) return rows;
 
-                // Verwijder eventuele UTF-8 BOM
                 const cleanCsv = csvText.replace(/^\uFEFF/, '');
-
-                const trimmedStart = cleanCsv.trim().slice(0, 60).toLowerCase();
-                if (trimmedStart.startsWith('<!doctype html') || trimmedStart.startsWith('<html')) {
-                    throw new Error('De Google Sheet is niet publiek toegankelijk (ontving HTML i.p.v. CSV).');
+                const startSnippet = cleanCsv.trim().slice(0, 60).toLowerCase();
+                if (startSnippet.startsWith('<!doctype html') || startSnippet.startsWith('<html')) {
+                    throw new Error('De Google Sheet is niet publiek gepubliceerd als CSV.');
                 }
 
                 const firstLine = cleanCsv.split(/\r?\n/)[0] || '';
@@ -849,8 +1049,8 @@
             }
 
             function parseSheetRows(rows) {
-                const parsed = [];
-                if (!rows || rows.length === 0) return parsed;
+                const items = [];
+                if (!rows || rows.length === 0) return items;
 
                 const col0 = (rows[0][0] || '').toLowerCase();
                 const col1 = (rows[0][1] || '').toLowerCase();
@@ -870,37 +1070,34 @@
                     if (!rawType && !rawTitle && !rawText) continue;
 
                     const isMessage = /^(bericht|berichten|mededeling|mededelingen|ad\s*valvas|info)$/i.test(rawType);
-                    const normalizedType = isMessage ? 'Bericht' : 'Activiteit';
+                    const type = isMessage ? 'Bericht' : 'Activiteit';
 
-                    if (normalizedType === 'Activiteit' && (!rawDate || !rawTitle)) continue;
-                    if (normalizedType === 'Bericht' && !rawTitle && !rawText) continue;
+                    if (type === 'Activiteit' && (!rawDate || !rawTitle)) continue;
+                    if (type === 'Bericht' && !rawTitle && !rawText) continue;
 
-                    parsed.push({
-                        id: `sheet-row-${i}`,
-                        type: normalizedType,
+                    items.push({
+                        type,
                         date: rawDate,
                         title: rawTitle,
                         text: rawText
                     });
                 }
 
-                return parsed;
+                return items;
             }
 
             async function fetchGoogleSheetItems(rawUrl) {
                 const candidates = buildCandidateCsvUrls(rawUrl);
-                let lastError = new Error('Geen geldige Google Sheet URL opgegeven.');
+                let lastError = new Error('Geen geldige Google Sheets-link opgegeven.');
 
                 for (const candidateUrl of candidates) {
                     try {
-                        const separator = candidateUrl.includes('?') ? '&' : '?';
-                        const cacheBustedUrl = `${candidateUrl}${separator}_t=${Date.now()}`;
+                        const sep = candidateUrl.includes('?') ? '&' : '?';
+                        const cacheBustedUrl = `${candidateUrl}${sep}_t=${Date.now()}`;
                         const res = await fetch(cacheBustedUrl, { cache: 'no-store' });
-                        if (!res.ok) {
-                            throw new Error(`HTTP-status ${res.status}`);
-                        }
-                        const text = await res.text();
-                        const rows = parseCSV(text);
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const csvText = await res.text();
+                        const rows = parseCSV(csvText);
                         return parseSheetRows(rows);
                     } catch (err) {
                         lastError = err;
@@ -912,34 +1109,34 @@
 
             /**
              * =========================================================================
-             * 4. KLOK (ZONDER SECONDEN) & KORTE NEDERLANDSE DATUM
+             * 4. KLOK (HH:MM ZONDER SECONDEN) & KORTE NEDERLANDSE DATUM
              * =========================================================================
              */
-            const SHORT_WEEKDAYS = ['zon', 'maa', 'din', 'woe', 'don', 'vrij', 'zat'];
-            const SHORT_MONTHS_LOWER = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
-            const SHORT_MONTHS_UPPER = ['JAN', 'FEB', 'MRT', 'APR', 'MEI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'];
+            const WEEKDAYS_SHORT = ['zon', 'maa', 'din', 'woe', 'don', 'vrij', 'zat'];
+            const MONTHS_SHORT_LOWER = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+            const MONTHS_SHORT_UPPER = ['JAN', 'FEB', 'MRT', 'APR', 'MEI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'];
 
             function updateClockAndDate() {
                 const now = new Date();
                 const hh = String(now.getHours()).padStart(2, '0');
                 const mm = String(now.getMinutes()).padStart(2, '0');
+                const timeStr = `${hh}:${mm}`;
 
-                const hmEl = document.getElementById('clockHoursMinutes');
-                const timeString = `${hh}:${mm}`;
-                if (hmEl && hmEl.textContent !== timeString) {
-                    hmEl.textContent = timeString;
+                const clockEl = document.getElementById('clockDisplay');
+                if (clockEl && clockEl.textContent !== timeStr) {
+                    clockEl.textContent = timeStr;
                 }
 
-                const formattedDate = `${SHORT_WEEKDAYS[now.getDay()]} ${now.getDate()} ${SHORT_MONTHS_LOWER[now.getMonth()]}`;
-                const dateEl = document.getElementById('shortDateDisplay');
-                if (dateEl && dateEl.textContent !== formattedDate) {
-                    dateEl.textContent = formattedDate;
+                const dateStr = `${WEEKDAYS_SHORT[now.getDay()]} ${now.getDate()} ${MONTHS_SHORT_LOWER[now.getMonth()]}`;
+                const dateEl = document.getElementById('dateDisplay');
+                if (dateEl && dateEl.textContent !== dateStr) {
+                    dateEl.textContent = dateStr;
                 }
             }
 
             /**
              * =========================================================================
-             * 5. WEERBERICHT VANDAAG & MORGEN (84x84px SVG ICONEN + OPEN-METEO)
+             * 5. WEERBERICHT VANDAAG & MORGEN (OPEN-METEO)
              * =========================================================================
              */
             function getWeatherInfo(code) {
@@ -947,7 +1144,7 @@
                     return {
                         desc: 'Zonnig',
                         svg: `
-                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                            <svg width="82" height="82" viewBox="0 0 64 64" fill="none">
                                 <circle cx="32" cy="32" r="13.5" fill="#FBBF24"/>
                                 <g stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round">
                                     <line x1="32" y1="6" x2="32" y2="12"/>
@@ -966,7 +1163,7 @@
                     return {
                         desc: 'Licht bewolkt',
                         svg: `
-                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                            <svg width="82" height="82" viewBox="0 0 64 64" fill="none">
                                 <circle cx="23" cy="23" r="10.5" fill="#FBBF24"/>
                                 <g stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round">
                                     <line x1="23" y1="6" x2="23" y2="10"/>
@@ -982,7 +1179,7 @@
                     return {
                         desc: 'Bewolkt',
                         svg: `
-                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                            <svg width="82" height="82" viewBox="0 0 64 64" fill="none">
                                 <path d="M27 37h21a9 9 0 0 0 1.2-17.9A11.5 11.5 0 0 0 27.3 16 10 10 0 0 0 27 37Z" fill="#94A3B8"/>
                                 <path d="M17 48h26a10 10 0 0 0 1.4-19.9A13 13 0 0 0 19.5 25 11.5 11.5 0 0 0 17 48Z" fill="#CBD5E1"/>
                             </svg>`
@@ -992,7 +1189,7 @@
                     return {
                         desc: 'Mistig',
                         svg: `
-                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                            <svg width="82" height="82" viewBox="0 0 64 64" fill="none">
                                 <path d="M18 37h26a9 9 0 0 0 1.2-17.9A11.5 11.5 0 0 0 23.3 16 10 10 0 0 0 18 37Z" fill="#CBD5E1"/>
                                 <g stroke="#64748B" stroke-width="3.5" stroke-linecap="round">
                                     <line x1="14" y1="43" x2="50" y2="43"/>
@@ -1005,7 +1202,7 @@
                     return {
                         desc: 'Sneeuw',
                         svg: `
-                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                            <svg width="82" height="82" viewBox="0 0 64 64" fill="none">
                                 <path d="M18 39h26a9 9 0 0 0 1.2-17.9A11.5 11.5 0 0 0 23.3 18 10 10 0 0 0 18 39Z" fill="#CBD5E1"/>
                                 <g fill="#2B939F">
                                     <circle cx="22" cy="46" r="2.8"/>
@@ -1021,7 +1218,7 @@
                     return {
                         desc: 'Onweer',
                         svg: `
-                            <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                            <svg width="82" height="82" viewBox="0 0 64 64" fill="none">
                                 <path d="M18 38h26a9 9 0 0 0 1.2-17.9A11.5 11.5 0 0 0 23.3 17 10 10 0 0 0 18 38Z" fill="#64748B"/>
                                 <path d="M33 34l-6 12h7l-3 11 11-14h-7l3-9h-5Z" fill="#FBBF24"/>
                             </svg>`
@@ -1030,7 +1227,7 @@
                 return {
                     desc: 'Regenbuien',
                     svg: `
-                        <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                        <svg width="82" height="82" viewBox="0 0 64 64" fill="none">
                             <path d="M29 36h19a8.5 8.5 0 0 0 1.2-16.9A11 11 0 0 0 28.5 16.5 9.5 9.5 0 0 0 29 36Z" fill="#94A3B8"/>
                             <path d="M17 41h25a9.5 9.5 0 0 0 1.3-18.9A12 12 0 0 0 19.5 19.5 10.5 10.5 0 0 0 17 41Z" fill="#CBD5E1"/>
                             <g stroke="#2B939F" stroke-width="3.2" stroke-linecap="round">
@@ -1053,10 +1250,8 @@
                 const tomorrowDescEl = document.getElementById('weatherTomorrowDesc');
 
                 if (!todayIconEl.innerHTML.trim()) {
-                    const sunFallback = getWeatherInfo(1);
-                    const rainFallback = getWeatherInfo(61);
-                    todayIconEl.innerHTML = sunFallback.svg;
-                    tomorrowIconEl.innerHTML = rainFallback.svg;
+                    todayIconEl.innerHTML = getWeatherInfo(1).svg;
+                    tomorrowIconEl.innerHTML = getWeatherInfo(3).svg;
                 }
 
                 try {
@@ -1083,7 +1278,7 @@
                         tomorrowDescEl.textContent = tomorrowInfo.desc;
                     }
                 } catch (err) {
-                    console.warn('Weerbericht kon tijdelijk niet worden opgehaald:', err);
+                    console.warn('Weerbericht tijdelijk onbereikbaar:', err);
                 }
             }
 
@@ -1101,11 +1296,6 @@
                 return `NOG ${diffDays} DAGEN`;
             }
 
-            /**
-             * Verkleint de lettergrootte van elke activiteittitel stapsgewijs van 30px
-             * tot min. 17px als de titel breder is dan de beschikbare rijbreedte,
-             * zodat geen enkele titel ooit wordt afgekapt.
-             */
             function fitActivityTitles() {
                 const titleEls = document.querySelectorAll('.tv-act-title');
                 titleEls.forEach(el => {
@@ -1114,7 +1304,7 @@
                     if (!container) return;
 
                     let currentSize = 30;
-                    const minSize = 17;
+                    const minSize = 16;
                     const maxWidth = container.clientWidth;
 
                     while (el.scrollWidth > maxWidth && currentSize > minSize) {
@@ -1125,17 +1315,15 @@
             }
 
             function renderActivities() {
-                const listEl = document.getElementById('activitiesList');
+                const cardEl = document.getElementById('activitiesCard');
                 const today = getTodayMidnight();
-                const visibleActivities = activeActivities.slice(0, 6);
+                const visible = activeActivities.slice(0, 6);
 
-                if (visibleActivities.length === 0) {
-                    listEl.innerHTML = `
-                        <div class="tv-act-row" style="flex:1;max-height:none;justify-content:center;text-align:center;">
-                            <div>
-                                <p class="tv-act-title" style="font-size:32px;">GEEN KOMENDE ACTIVITEITEN</p>
-                                <p style="font-size:22px;color:#64748B;margin:8px 0 0 0;">Er staan momenteel geen toekomstige activiteiten in het overzicht.</p>
-                            </div>
+                if (visible.length === 0) {
+                    cardEl.innerHTML = `
+                        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+                            <p class="tv-act-title" style="font-size:32px;">GEEN KOMENDE ACTIVITEITEN</p>
+                            <p style="font-size:21px;color:#64748B;margin:10px 0 0 0;">Er staan momenteel geen toekomstige activiteiten gepland.</p>
                         </div>
                     `;
                     return;
@@ -1143,7 +1331,7 @@
 
                 const rowsHtml = [];
                 for (let i = 0; i < 6; i++) {
-                    const act = visibleActivities[i];
+                    const act = visible[i];
                     if (!act) {
                         rowsHtml.push(`<div class="tv-act-row-empty"></div>`);
                         continue;
@@ -1151,7 +1339,7 @@
 
                     const d = act.parsedDate;
                     const dayNum = d.getDate();
-                    const monthUpper = SHORT_MONTHS_UPPER[d.getMonth()];
+                    const monthUpper = MONTHS_SHORT_UPPER[d.getMonth()];
                     const countdown = getCountdownLabel(d, today);
                     const isToday = countdown === 'VANDAAG';
                     const isHighlight = isToday || countdown === 'MORGEN';
@@ -1162,25 +1350,23 @@
                                 <span class="tv-badge-day">${dayNum}</span>
                                 <span class="tv-badge-month">${monthUpper}</span>
                             </div>
-                            <div class="tv-act-content">
-                                <div class="tv-act-title-wrap">
-                                    <h3 class="tv-act-title">${escapeHtml(act.title)}</h3>
-                                </div>
-                                <span class="tv-countdown-pill ${isHighlight ? 'is-highlight' : ''}">
+                            <div class="tv-act-body">
+                                <span class="tv-countdown-label ${isHighlight ? 'is-highlight' : ''}">
                                     ${escapeHtml(countdown)}
                                 </span>
+                                <h3 class="tv-act-title">${escapeHtml(act.title)}</h3>
                             </div>
                         </article>
                     `);
                 }
 
-                listEl.innerHTML = rowsHtml.join('');
+                cardEl.innerHTML = rowsHtml.join('');
                 fitActivityTitles();
             }
 
             /**
              * =========================================================================
-             * 7. BERICHTEN (1 BERICHT PER KEER + AUTO-FIT + "Bericht X van Y")
+             * 7. BERICHTEN (1 BERICHT PER KEER, "Bericht X van Y" + VOORTGANGSLIJN)
              * =========================================================================
              */
             function fitMessageBody() {
@@ -1252,23 +1438,21 @@
                     setTimeout(() => {
                         updateDom();
                         innerEl.style.opacity = '1';
-                    }, 220);
+                    }, 200);
                 } else {
                     updateDom();
                 }
             }
 
-            function stepMessage(delta) {
+            function nextMessage() {
                 if (activeMessages.length <= 1) return;
-                currentMessageIndex = (currentMessageIndex + delta + activeMessages.length) % activeMessages.length;
+                currentMessageIndex = (currentMessageIndex + 1) % activeMessages.length;
                 renderCurrentMessage(true);
             }
 
             function resetMessageRotateTimer() {
                 if (messageRotateTimer) clearInterval(messageRotateTimer);
-                messageRotateTimer = setInterval(() => {
-                    stepMessage(1);
-                }, config.messageRotateSeconds * 1000);
+                messageRotateTimer = setInterval(nextMessage, config.messageRotateSeconds * 1000);
             }
 
             function applyItemsToDashboard(items) {
@@ -1293,18 +1477,16 @@
                 renderCurrentMessage(false);
             }
 
-            function renderConnectionError(errMessage) {
-                const listEl = document.getElementById('activitiesList');
-                listEl.innerHTML = `
-                    <div class="tv-act-row" style="flex:1;max-height:none;justify-content:center;text-align:center;">
-                        <div>
-                            <p class="tv-act-title" style="font-size:30px;color:#B91C1C;">GEEN VERBINDING MET GOOGLE SHEETS</p>
-                            <p style="font-size:20px;color:#475569;margin:10px 0 0 0;">${escapeHtml(errMessage)}</p>
-                        </div>
+            function renderConnectionError(message) {
+                const cardEl = document.getElementById('activitiesCard');
+                cardEl.innerHTML = `
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+                        <p class="tv-act-title" style="font-size:30px;color:#B91C1C;">GEEN VERBINDING MET GOOGLE SHEETS</p>
+                        <p style="font-size:20px;color:#475569;margin:10px 0 0 0;">${escapeHtml(message)}</p>
                     </div>
                 `;
                 document.getElementById('messageTitle').textContent = 'GEGEVENS TIJDELIJK NIET BESCHIKBAAR';
-                document.getElementById('messageBody').textContent = 'Het scherm probeert automatisch opnieuw verbinding te maken met Google Sheets.';
+                document.getElementById('messageBody').textContent = 'Het scherm probeert automatisch opnieuw verbinding te maken.';
                 document.getElementById('messageCounter').textContent = 'Bericht 0 van 0';
                 restartProgressBar();
             }
@@ -1312,13 +1494,12 @@
             async function refreshDashboardData() {
                 const rawUrl = (config.sheetUrl || DEFAULT_CONFIG.sheetUrl).trim();
                 try {
-                    const sheetItems = await fetchGoogleSheetItems(rawUrl);
-                    lastSuccessfulSyncTime = new Date();
-                    applyItemsToDashboard(sheetItems);
+                    const items = await fetchGoogleSheetItems(rawUrl);
+                    lastSyncDate = new Date();
+                    applyItemsToDashboard(items);
                 } catch (err) {
                     console.error('Fout bij ophalen Google Sheet:', err);
-                    // Alleen foutmelding tonen als er nog geen eerdere data op het scherm staat
-                    if (!lastSuccessfulSyncTime) {
+                    if (!lastSyncDate) {
                         renderConnectionError(err.message || 'Controleer de internetverbinding of Sheet-link.');
                     }
                 }
@@ -1326,42 +1507,44 @@
 
             /**
              * =========================================================================
-             * 8. INSTELLINGENPANEEL (TANDWIEL RECHTSBOVEN)
+             * 8. INSTELLINGENPANEEL (STRIKT DISPLAY: NONE WANNEER GESLOTEN)
              * =========================================================================
              */
             function setupSettingsModal() {
-                const modal = document.getElementById('settingsModal');
+                const overlay = document.getElementById('settingsOverlay');
                 const openBtn = document.getElementById('openSettingsBtn');
                 const closeBtn = document.getElementById('closeSettingsBtn');
                 const cancelBtn = document.getElementById('cancelSettingsBtn');
                 const saveBtn = document.getElementById('saveSettingsBtn');
-                const resetBtn = document.getElementById('resetAllBtn');
-                const toastEl = document.getElementById('modalToast');
+                const resetBtn = document.getElementById('resetConfigBtn');
 
                 const inputSheetUrl = document.getElementById('inputSheetUrl');
-                const lastSyncBadge = document.getElementById('lastSyncBadge');
+                const lastSyncInfo = document.getElementById('lastSyncInfo');
                 const testSheetBtn = document.getElementById('testSheetBtn');
-                const sheetTestStatus = document.getElementById('sheetTestStatus');
+                const sheetStatusBox = document.getElementById('sheetStatusBox');
 
                 const inputCityName = document.getElementById('inputCityName');
-                const geocodeCityBtn = document.getElementById('geocodeCityBtn');
+                const searchCityBtn = document.getElementById('searchCityBtn');
                 const inputLat = document.getElementById('inputLat');
                 const inputLon = document.getElementById('inputLon');
                 const inputRefreshMin = document.getElementById('inputRefreshMin');
                 const inputRotateSec = document.getElementById('inputRotateSec');
+                const modalFeedbackBox = document.getElementById('modalFeedbackBox');
 
-                function showToast(msg, isError = false) {
-                    toastEl.textContent = msg;
-                    toastEl.className = isError
-                        ? 'px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold'
-                        : 'px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold';
-                    toastEl.classList.remove('hidden');
+                function setBoxStatus(el, text, type) {
+                    el.textContent = text;
+                    el.className = `settings-status is-visible is-${type}`;
                 }
 
-                geocodeCityBtn.addEventListener('click', async () => {
+                function hideBoxStatus(el) {
+                    el.className = 'settings-status';
+                    el.textContent = '';
+                }
+
+                searchCityBtn.addEventListener('click', async () => {
                     const query = inputCityName.value.trim();
                     if (!query) return;
-                    geocodeCityBtn.textContent = '...';
+                    searchCityBtn.textContent = '...';
                     try {
                         const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=nl&format=json`);
                         const data = await res.json();
@@ -1370,102 +1553,100 @@
                             inputCityName.value = place.name;
                             inputLat.value = place.latitude;
                             inputLon.value = place.longitude;
-                            showToast(`Coördinaten gevonden voor ${place.name} (${place.country || ''}).`);
+                            setBoxStatus(modalFeedbackBox, `Coördinaten gevonden voor ${place.name}.`, 'ok');
                         } else {
-                            showToast('Plaatsnaam niet gevonden. Vul zelf latitude en longitude in.', true);
+                            setBoxStatus(modalFeedbackBox, 'Plaatsnaam niet gevonden. Vul zelf latitude en longitude in.', 'err');
                         }
                     } catch (e) {
-                        showToast('Kon coördinaten niet ophalen.', true);
+                        setBoxStatus(modalFeedbackBox, 'Kon coördinaten niet ophalen.', 'err');
                     } finally {
-                        geocodeCityBtn.textContent = 'Zoek';
+                        searchCityBtn.textContent = 'Zoek';
                     }
                 });
 
                 testSheetBtn.addEventListener('click', async () => {
                     const url = inputSheetUrl.value.trim();
                     if (!url) {
-                        sheetTestStatus.textContent = 'Plak eerst een Google Sheets CSV-link.';
-                        sheetTestStatus.className = 'text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
-                        sheetTestStatus.classList.remove('hidden');
+                        setBoxStatus(sheetStatusBox, 'Vul eerst een Google Sheets CSV-link in.', 'err');
                         return;
                     }
 
-                    sheetTestStatus.textContent = 'Verbinding met Google Sheets testen...';
-                    sheetTestStatus.className = 'text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700';
-                    sheetTestStatus.classList.remove('hidden');
-
+                    setBoxStatus(sheetStatusBox, 'Verbinding met Google Sheets testen...', 'info');
                     try {
                         const items = await fetchGoogleSheetItems(url);
                         const today = getTodayMidnight();
                         const validActs = items.filter(i => i.type === 'Activiteit' && parseFlexibleDate(i.date) >= today).length;
                         const totalActs = items.filter(i => i.type === 'Activiteit').length;
                         const msgCount = items.filter(i => i.type === 'Bericht').length;
-
-                        sheetTestStatus.textContent = `Verbonden! ${validActs} toekomstige activiteit(en) (van ${totalActs} in totaal) en ${msgCount} bericht(en) ingeladen.`;
-                        sheetTestStatus.className = 'text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+                        setBoxStatus(
+                            sheetStatusBox,
+                            `Verbonden! ${validActs} komende activiteit(en) (van ${totalActs}) en ${msgCount} bericht(en) gevonden.`,
+                            'ok'
+                        );
                     } catch (err) {
-                        sheetTestStatus.textContent = `Koppeling mislukt: ${err.message}`;
-                        sheetTestStatus.className = 'text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200';
+                        setBoxStatus(sheetStatusBox, `Koppeling mislukt: ${err.message}`, 'err');
                     }
                 });
 
                 function openModal() {
                     inputSheetUrl.value = config.sheetUrl || DEFAULT_CONFIG.sheetUrl;
-                    inputCityName.value = config.weatherCity || 'Brugge';
+                    inputCityName.value = config.weatherCity || DEFAULT_CONFIG.weatherCity;
                     inputLat.value = config.weatherLat;
                     inputLon.value = config.weatherLon;
                     inputRefreshMin.value = config.sheetRefreshMinutes;
                     inputRotateSec.value = config.messageRotateSeconds;
 
-                    if (lastSuccessfulSyncTime) {
-                        const hh = String(lastSuccessfulSyncTime.getHours()).padStart(2, '0');
-                        const mm = String(lastSuccessfulSyncTime.getMinutes()).padStart(2, '0');
-                        const ss = String(lastSuccessfulSyncTime.getSeconds()).padStart(2, '0');
-                        lastSyncBadge.textContent = `Laatst ververst om ${hh}:${mm}:${ss}`;
+                    if (lastSyncDate) {
+                        const hh = String(lastSyncDate.getHours()).padStart(2, '0');
+                        const mm = String(lastSyncDate.getMinutes()).padStart(2, '0');
+                        const ss = String(lastSyncDate.getSeconds()).padStart(2, '0');
+                        lastSyncInfo.textContent = `Laatst ververst om ${hh}:${mm}:${ss}`;
                     } else {
-                        lastSyncBadge.textContent = 'Nog niet gesynchroniseerd';
+                        lastSyncInfo.textContent = 'Nog niet gesynchroniseerd';
                     }
 
-                    sheetTestStatus.classList.add('hidden');
-                    toastEl.classList.add('hidden');
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
+                    hideBoxStatus(sheetStatusBox);
+                    hideBoxStatus(modalFeedbackBox);
+                    overlay.classList.add('is-open');
                 }
 
                 function closeModal() {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
+                    overlay.classList.remove('is-open');
                 }
 
                 openBtn.addEventListener('click', openModal);
                 closeBtn.addEventListener('click', closeModal);
                 cancelBtn.addEventListener('click', closeModal);
 
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) closeModal();
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) closeModal();
                 });
 
                 document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
                         closeModal();
                     }
                 });
 
                 resetBtn.addEventListener('click', () => {
-                    localStorage.removeItem(STORAGE_CONFIG_KEY);
+                    try {
+                        localStorage.removeItem(STORAGE_KEY);
+                    } catch (e) {
+                        // Negeer als localStorage niet beschikbaar is
+                    }
                     config = { ...DEFAULT_CONFIG };
-                    lastSuccessfulSyncTime = null;
+                    lastSyncDate = null;
                     openModal();
                     restartTimers();
                     updateWeatherForecast();
                     refreshDashboardData();
-                    showToast('Standaard Google Sheets-link en instellingen hersteld.');
+                    setBoxStatus(modalFeedbackBox, 'Standaardwaarden hersteld.', 'ok');
                 });
 
                 saveBtn.addEventListener('click', () => {
                     config = {
                         sheetUrl: inputSheetUrl.value.trim() || DEFAULT_CONFIG.sheetUrl,
-                        weatherCity: inputCityName.value.trim() || 'Brugge',
+                        weatherCity: inputCityName.value.trim() || DEFAULT_CONFIG.weatherCity,
                         weatherLat: Number.isFinite(Number(inputLat.value)) ? Number(inputLat.value) : DEFAULT_CONFIG.weatherLat,
                         weatherLon: Number.isFinite(Number(inputLon.value)) ? Number(inputLon.value) : DEFAULT_CONFIG.weatherLon,
                         sheetRefreshMinutes: Math.max(1, Number(inputRefreshMin.value) || DEFAULT_CONFIG.sheetRefreshMinutes),
@@ -1473,24 +1654,24 @@
                     };
 
                     try {
-                        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config));
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
                     } catch (e) {
-                        console.warn('localStorage niet beschikbaar:', e);
+                        // Negeer als localStorage niet beschikbaar is
                     }
 
                     currentMessageIndex = 0;
-                    lastSuccessfulSyncTime = null;
+                    lastSyncDate = null;
                     restartTimers();
                     updateWeatherForecast();
                     refreshDashboardData();
-                    showToast('Opgeslagen en direct toegepast!');
-                    setTimeout(closeModal, 600);
+                    setBoxStatus(modalFeedbackBox, 'Opgeslagen en direct toegepast!', 'ok');
+                    setTimeout(closeModal, 550);
                 });
             }
 
             /**
              * =========================================================================
-             * 9. TIMERS & INITIALISATIE
+             * 9. TIMERS & STARTUP
              * =========================================================================
              */
             function restartTimers() {
