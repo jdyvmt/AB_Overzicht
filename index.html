@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atheneum Brugge - Informatiescherm</title>
-    <!-- Tailwind CSS (enkel gebruikt voor het instellingenpaneel) -->
+    <!-- Tailwind CSS (gebruikt voor het instellingenpaneel) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +24,8 @@
             margin: 0;
             padding: 0;
             overflow: hidden;
-            background-color: #EBF0F5;
-            color: #12263A;
+            background-color: #EEF2F6;
+            color: #0F172A;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             display: flex;
             align-items: center;
@@ -44,7 +44,7 @@
             flex-shrink: 0;
             transform-origin: center center;
             will-change: transform;
-            background-color: #EBF0F5;
+            background-color: #EEF2F6;
         }
 
         /* =========================================================================
@@ -59,6 +59,7 @@
             gap: 28px;
         }
 
+        /* Klokkaart bovenaan (helderwit, turkooizen tekst zonder seconden) */
         .tv-card-clock {
             height: 360px;
             flex-shrink: 0;
@@ -73,7 +74,7 @@
 
         .tv-clock-text {
             font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-            font-size: 164px;
+            font-size: 168px;
             font-weight: 800;
             color: #2B939F;
             letter-spacing: -0.04em;
@@ -82,8 +83,9 @@
             margin: 0;
         }
 
+        /* Datumkaart in het midden (turkoois #2B939F, grote witte tekst) */
         .tv-card-date {
-            height: 220px;
+            height: 224px;
             flex-shrink: 0;
             background-color: #2B939F;
             border-radius: 24px;
@@ -95,22 +97,24 @@
 
         .tv-date-text {
             font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-            font-size: 68px;
+            font-size: 74px;
             font-weight: 800;
             color: #FFFFFF;
             letter-spacing: -0.02em;
-            line-height: 1.1;
+            line-height: 1.05;
             text-transform: lowercase;
             margin: 0;
+            white-space: nowrap;
         }
 
+        /* Weerkaart onderaan (helderwit, VANDAAG en MORGEN naast elkaar) */
         .tv-card-weather {
             flex: 1;
             min-height: 0;
             background-color: #FFFFFF;
             border-radius: 24px;
             border: 1px solid #DCE4EC;
-            padding: 28px 24px;
+            padding: 24px 20px;
             display: flex;
             align-items: stretch;
         }
@@ -123,7 +127,7 @@
             align-items: center;
             justify-content: space-between;
             text-align: center;
-            padding: 4px 12px;
+            padding: 4px 10px;
         }
 
         .tv-weather-divider {
@@ -135,7 +139,7 @@
 
         .tv-weather-label {
             font-size: 20px;
-            font-weight: 700;
+            font-weight: 800;
             color: #64748B;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -145,7 +149,7 @@
             font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
             font-size: 56px;
             font-weight: 800;
-            color: #12263A;
+            color: #0F172A;
             line-height: 1;
             letter-spacing: -0.03em;
             font-variant-numeric: tabular-nums;
@@ -175,7 +179,7 @@
             gap: 28px;
         }
 
-        /* Bovenste 2/3 (654px): Maximaal 6 activiteiten in vaste horizontalen rijen */
+        /* Bovenste 2/3 (654px): Maximaal 6 activiteiten in strakke horizontale rijen */
         .tv-activities-section {
             height: 654px;
             flex-shrink: 0;
@@ -206,8 +210,8 @@
         }
 
         .tv-date-badge {
-            width: 84px;
-            height: 68px;
+            width: 86px;
+            height: 70px;
             border-radius: 14px;
             background-color: #F1F5F9;
             display: flex;
@@ -223,9 +227,9 @@
 
         .tv-badge-day {
             font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-            font-size: 30px;
+            font-size: 31px;
             font-weight: 800;
-            color: #12263A;
+            color: #0F172A;
             line-height: 1;
             font-variant-numeric: tabular-nums;
         }
@@ -267,7 +271,7 @@
             font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
             font-size: 30px;
             font-weight: 700;
-            color: #12263A;
+            color: #0F172A;
             letter-spacing: -0.02em;
             line-height: 1.15;
             white-space: nowrap;
@@ -319,7 +323,7 @@
             font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
             font-size: 32px;
             font-weight: 800;
-            color: #12263A;
+            color: #0F172A;
             letter-spacing: -0.02em;
             line-height: 1.15;
             margin: 0;
@@ -356,6 +360,7 @@
             color: #334155;
             line-height: 1.45;
             margin: 0;
+            white-space: pre-line;
         }
 
         .tv-msg-fade {
@@ -368,7 +373,7 @@
             left: 0;
             right: 0;
             height: 4px;
-            background-color: #EBF0F5;
+            background-color: #EEF2F6;
         }
 
         .tv-progress-fill {
@@ -388,14 +393,14 @@
             border-radius: 10px;
             border: 1px solid #CBD5E1;
             background-color: #FFFFFF;
-            color: #12263A;
+            color: #0F172A;
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0.18;
+            opacity: 0.16;
             transition: opacity 200ms ease, transform 200ms ease;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(18, 38, 58, 0.08);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
         }
 
         #openSettingsBtn:hover,
@@ -411,7 +416,7 @@
     <button
         id="openSettingsBtn"
         type="button"
-        title="Instellingen & Google Sheet koppelen"
+        title="Instellingen & Google Sheet koppeling"
         aria-label="Instellingen openen"
     >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -428,22 +433,22 @@
 
             <!-- Bovenste kaart (360px): Grote turkooizen klok zonder seconden -->
             <section class="tv-card-clock">
-                <time id="clockHoursMinutes" class="tv-clock-text">15:07</time>
+                <time id="clockHoursMinutes" class="tv-clock-text">--:--</time>
             </section>
 
-            <!-- Middelste kaart (220px): Turkooizen kaart met korte Nederlandse datum -->
+            <!-- Middelste kaart (224px): Turkooizen kaart met korte Nederlandse datum -->
             <section class="tv-card-date">
-                <p id="shortDateDisplay" class="tv-date-text">woe 16 dec</p>
+                <p id="shortDateDisplay" class="tv-date-text">--- -- ---</p>
             </section>
 
-            <!-- Onderste kaart (~372px): Weer voor Vandaag en Morgen -->
+            <!-- Onderste kaart: Weer voor Vandaag en Morgen -->
             <section class="tv-card-weather">
                 <div class="tv-weather-half">
                     <span class="tv-weather-label">VANDAAG</span>
                     <div id="weatherTodayIcon"></div>
                     <div>
-                        <div id="weatherTodayTemp" class="tv-weather-temp">10°</div>
-                        <div id="weatherTodayDesc" class="tv-weather-desc">Licht bewolkt</div>
+                        <div id="weatherTodayTemp" class="tv-weather-temp">--°</div>
+                        <div id="weatherTodayDesc" class="tv-weather-desc">Laden...</div>
                     </div>
                 </div>
 
@@ -453,8 +458,8 @@
                     <span class="tv-weather-label">MORGEN</span>
                     <div id="weatherTomorrowIcon"></div>
                     <div>
-                        <div id="weatherTomorrowTemp" class="tv-weather-temp">8°</div>
-                        <div id="weatherTomorrowDesc" class="tv-weather-desc">Lichte regen</div>
+                        <div id="weatherTomorrowTemp" class="tv-weather-temp">--°</div>
+                        <div id="weatherTomorrowDesc" class="tv-weather-desc">Laden...</div>
                     </div>
                 </div>
             </section>
@@ -466,19 +471,19 @@
 
             <!-- Bovenste sectie (654px): Maximaal 6 eerstvolgende activiteiten onder elkaar -->
             <section id="activitiesList" class="tv-activities-section">
-                <!-- Wordt dynamisch opgebouwd -->
+                <!-- Wordt dynamisch gevuld vanuit Google Sheets -->
             </section>
 
             <!-- Onderste sectie (~326px): Eén bericht per keer met "Bericht X van Y" -->
             <section id="messageCard" class="tv-message-card">
                 <div id="messageInner" class="tv-msg-fade" style="display:flex;flex-direction:column;height:100%;">
                     <div class="tv-msg-header">
-                        <h3 id="messageTitle" class="tv-msg-title">RAPPORT INDIENEN</h3>
-                        <span id="messageCounter" class="tv-msg-counter-pill">Bericht 1 van 1</span>
+                        <h3 id="messageTitle" class="tv-msg-title">GEGEVENS LADEN...</h3>
+                        <span id="messageCounter" class="tv-msg-counter-pill">Bericht 0 van 0</span>
                     </div>
                     <div id="messageBodyWrap" class="tv-msg-body-wrap">
                         <p id="messageBody" class="tv-msg-body">
-                            Geef je rapport af op het secretariaat, ten laatste op vrijdag 8 januari!
+                            Even geduld, het overzicht wordt opgehaald vanuit Google Sheets.
                         </p>
                     </div>
                 </div>
@@ -495,17 +500,17 @@
 
     <!-- ==================== INSTELLINGEN & GOOGLE SHEET MODAL ==================== -->
     <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 select-auto">
-        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh]">
 
             <!-- Modal Header -->
-            <div class="px-6 py-4 bg-[#12263A] text-white flex items-center justify-between">
+            <div class="px-6 py-4 bg-[#0F172A] text-white flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-[#2B939F] text-white flex items-center justify-center font-bold text-sm">
                         AB
                     </div>
                     <div>
                         <h2 class="text-base font-extrabold">Instellingen &amp; Google Sheets Koppeling</h2>
-                        <p class="text-xs text-slate-300">Koppel je Google Sheet, test de inhoud of kopieer de configuratie voor GitHub Pages.</p>
+                        <p class="text-xs text-slate-300">Beheer de Sheet-URL, weerlocatie en wisselsnelheid.</p>
                     </div>
                 </div>
                 <button id="closeSettingsBtn" type="button" class="w-9 h-9 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer">
@@ -515,172 +520,70 @@
                 </button>
             </div>
 
-            <!-- Tabs -->
-            <div class="px-6 pt-3 border-b border-slate-200 flex gap-2 bg-slate-100/80">
-                <button type="button" data-tab="sheet" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-[#2B939F] text-[#12263A] bg-white cursor-pointer">
-                    1. Google Sheet &amp; GitHub
-                </button>
-                <button type="button" data-tab="items" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-[#12263A] cursor-pointer">
-                    2. Lokale demo-items
-                </button>
-                <button type="button" data-tab="weather" class="settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-[#12263A] cursor-pointer">
-                    3. Weer &amp; Wisselsnelheid
-                </button>
-            </div>
-
             <!-- Modal Body -->
-            <div class="p-6 overflow-y-auto flex-1 space-y-5">
+            <div class="p-6 overflow-y-auto flex-1 space-y-6">
 
-                <!-- TAB 1: GOOGLE SHEET -->
-                <div id="tab-sheet" class="tab-panel space-y-5">
-                    <div class="p-4 rounded-xl bg-[#EBF6F7] border border-[#2B939F]/30 space-y-2.5">
-                        <h3 class="text-sm font-extrabold text-[#12263A]">Kolomopbouw van je Google Sheet</h3>
-                        <p class="text-xs text-slate-700 leading-relaxed">
-                            Gebruik 4 kolommen: <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Type</code> (<code class="font-mono">Activiteit</code> of <code class="font-mono">Bericht</code>),
-                            <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Datum</code> (<code class="font-mono">YYYY-MM-DD</code> of <code class="font-mono">DD/MM/YYYY</code>),
-                            <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Titel</code> en <code class="px-1.5 py-0.5 bg-white rounded font-mono font-bold">Tekst</code>.
-                            Zorg dat je Sheet gedeeld staat op <strong>Iedereen met de link kan bekijken</strong> of gepubliceerd is op het web.
-                        </p>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs bg-white rounded-lg overflow-hidden border border-slate-200">
-                                <thead class="bg-slate-100 text-[#12263A] font-bold">
-                                    <tr>
-                                        <th class="px-3 py-1.5">Kolom A (Type)</th>
-                                        <th class="px-3 py-1.5">Kolom B (Datum)</th>
-                                        <th class="px-3 py-1.5">Kolom C (Titel)</th>
-                                        <th class="px-3 py-1.5">Kolom D (Tekst)</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100 text-slate-700 font-mono text-[11px]">
-                                    <tr>
-                                        <td class="px-3 py-1.5 font-bold text-[#2B939F]">Activiteit</td>
-                                        <td class="px-3 py-1.5">2026-12-17</td>
-                                        <td class="px-3 py-1.5">OUDERCONTACT RAPPORT EX1</td>
-                                        <td class="px-3 py-1.5 text-slate-400">(leeg)</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="px-3 py-1.5 font-bold text-[#12263A]">Bericht</td>
-                                        <td class="px-3 py-1.5">2027-01-08</td>
-                                        <td class="px-3 py-1.5">RAPPORT INDIENEN</td>
-                                        <td class="px-3 py-1.5">Geef je rapport af op het secretariaat...</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="inputSheetUrl" class="block text-sm font-bold text-[#12263A] mb-1">
-                            Google Sheets Link (deel-URL of gepubliceerde CSV-link)
+                <!-- Google Sheet URL -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="inputSheetUrl" class="block text-sm font-bold text-[#0F172A]">
+                            Google Sheets CSV-Link
                         </label>
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input
-                                id="inputSheetUrl"
-                                type="url"
-                                placeholder="https://docs.google.com/spreadsheets/d/..."
-                                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A] focus:outline-hidden focus:border-[#2B939F]"
-                            >
-                            <button id="testSheetBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#12263A] hover:bg-slate-800 text-white text-sm font-bold shrink-0 transition-colors cursor-pointer">
-                                Test &amp; controleer link
-                            </button>
-                        </div>
-                        <div id="sheetTestStatus" class="hidden mt-2.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl"></div>
+                        <span id="lastSyncBadge" class="text-xs font-semibold text-slate-500">Nog niet gesynchroniseerd</span>
                     </div>
-
-                    <!-- GitHub Pages export blok -->
-                    <div class="pt-3 border-t border-slate-200 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <h4 class="text-sm font-bold text-[#12263A]">Vastzetten op GitHub Pages (voor Raspberry Pi)</h4>
-                                <p class="text-xs text-slate-500">Kopieer dit blok en vervang <code class="font-mono">DEFAULT_CONFIG</code> bovenaan het script in <code class="font-mono">index.html</code>.</p>
-                            </div>
-                            <button id="copyGithubConfigBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#2B939F] hover:bg-[#237a84] text-white text-xs font-bold transition-colors cursor-pointer shrink-0">
-                                Kopieer codeblok
-                            </button>
-                        </div>
-                        <pre id="githubConfigPreview" class="p-3.5 rounded-xl bg-[#12263A] text-slate-100 text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input
+                            id="inputSheetUrl"
+                            type="url"
+                            placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+                            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#0F172A] focus:outline-hidden focus:border-[#2B939F]"
+                        >
+                        <button id="testSheetBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-sm font-bold shrink-0 transition-colors cursor-pointer">
+                            Test verbinding
+                        </button>
                     </div>
+                    <p class="text-xs text-slate-500">
+                        Kolommen: <code class="font-mono font-bold text-slate-700">Type</code> (<code class="font-mono">Activiteit</code> of <code class="font-mono">Bericht</code>),
+                        <code class="font-mono font-bold text-slate-700">Datum</code>,
+                        <code class="font-mono font-bold text-slate-700">Titel</code>,
+                        <code class="font-mono font-bold text-slate-700">Tekst</code>.
+                    </p>
+                    <div id="sheetTestStatus" class="hidden text-xs font-semibold px-3.5 py-2.5 rounded-xl"></div>
                 </div>
 
-                <!-- TAB 2: LOKALE ITEMS -->
-                <div id="tab-items" class="tab-panel hidden space-y-5">
-                    <div id="activeSheetNotice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium">
-                        Er is momenteel een externe Google Sheet gekoppeld. Maak het linkveld op tabblad 1 leeg om onderstaande lokale demo-items op het scherm te tonen.
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-slate-100/80 border border-slate-200 space-y-3">
-                        <h3 class="text-sm font-bold text-[#12263A]">Nieuw lokaal item toevoegen</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Type</label>
-                                <select id="newItemType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-[#12263A]">
-                                    <option value="Activiteit">Activiteit</option>
-                                    <option value="Bericht">Bericht</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Datum (of einddatum)</label>
-                                <input id="newItemDate" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-[#12263A]">
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Titel</label>
-                                <input id="newItemTitle" type="text" placeholder="Bijv. OUDERCONTACT RAPPORT EX1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-[#12263A]">
-                            </div>
-                        </div>
-                        <div id="newItemBodyRow" class="hidden">
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Berichttekst</label>
-                            <textarea id="newItemText" rows="2" placeholder="Typ hier de boodschap voor leerlingen of collega's..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-[#12263A]"></textarea>
-                        </div>
-                        <div class="flex justify-end">
-                            <button id="addLocalItemBtn" type="button" class="px-4 py-2 rounded-xl bg-[#2B939F] hover:bg-[#237a84] text-white text-xs font-bold transition-colors cursor-pointer">
-                                + Toevoegen
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Weerlocatie -->
+                <div class="pt-4 border-t border-slate-200 space-y-3">
+                    <h3 class="text-sm font-bold text-[#0F172A]">Weerlocatie (Open-Meteo)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Lokale Activiteiten</h4>
-                            <div id="localActivitiesList" class="space-y-2"></div>
-                        </div>
-                        <div>
-                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Lokale Berichten</h4>
-                            <div id="localMessagesList" class="space-y-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 3: WEER & TIMERS -->
-                <div id="tab-weather" class="tab-panel hidden space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                            <label for="inputCityName" class="block text-xs font-bold text-slate-700 mb-1">Locatie (bijv. Brugge)</label>
+                            <label for="inputCityName" class="block text-xs font-semibold text-slate-600 mb-1">Plaatsnaam</label>
                             <div class="flex gap-1.5">
-                                <input id="inputCityName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
-                                <button id="geocodeCityBtn" type="button" title="Zoek coördinaten op plaatsnaam" class="px-3 py-2.5 rounded-xl bg-[#12263A] hover:bg-slate-800 text-white text-xs font-bold shrink-0 cursor-pointer">
+                                <input id="inputCityName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
+                                <button id="geocodeCityBtn" type="button" title="Zoek coördinaten" class="px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold shrink-0 cursor-pointer">
                                     Zoek
                                 </button>
                             </div>
                         </div>
                         <div>
-                            <label for="inputLat" class="block text-xs font-bold text-slate-700 mb-1">Breedtegraad (Latitude)</label>
-                            <input id="inputLat" type="number" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
+                            <label for="inputLat" class="block text-xs font-semibold text-slate-600 mb-1">Breedtegraad (Latitude)</label>
+                            <input id="inputLat" type="number" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
                         </div>
                         <div>
-                            <label for="inputLon" class="block text-xs font-bold text-slate-700 mb-1">Lengtegraad (Longitude)</label>
-                            <input id="inputLon" type="number" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
+                            <label for="inputLon" class="block text-xs font-semibold text-slate-600 mb-1">Lengtegraad (Longitude)</label>
+                            <input id="inputLon" type="number" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
                         </div>
                     </div>
+                </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200">
-                        <div>
-                            <label for="inputRefreshMin" class="block text-xs font-bold text-slate-700 mb-1">Sheet verversing op achtergrond (minuten)</label>
-                            <input id="inputRefreshMin" type="number" min="1" max="60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
-                        </div>
-                        <div>
-                            <label for="inputRotateSec" class="block text-xs font-bold text-slate-700 mb-1">Wisselsnelheid berichten (seconden)</label>
-                            <input id="inputRotateSec" type="number" min="3" max="120" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-[#12263A]">
-                        </div>
+                <!-- Timers -->
+                <div class="pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inputRefreshMin" class="block text-xs font-bold text-slate-700 mb-1">Sheet verversing (minuten)</label>
+                        <input id="inputRefreshMin" type="number" min="1" max="60" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
+                    </div>
+                    <div>
+                        <label for="inputRotateSec" class="block text-xs font-bold text-slate-700 mb-1">Wisselsnelheid berichten (seconden)</label>
+                        <input id="inputRotateSec" type="number" min="3" max="120" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-[#0F172A]">
                     </div>
                 </div>
 
@@ -691,7 +594,7 @@
             <!-- Modal Footer -->
             <div class="px-6 py-4 border-t border-slate-200 bg-slate-100/80 flex items-center justify-between gap-3">
                 <button id="resetAllBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-white transition-colors cursor-pointer">
-                    Herstel standaardwaarden
+                    Herstel standaard Sheet-link
                 </button>
                 <div class="flex items-center gap-2.5">
                     <button id="cancelSettingsBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-white transition-colors cursor-pointer">
@@ -709,11 +612,11 @@
     <script>
         /**
          * =========================================================================
-         * DEFAULT_CONFIG — PLAK HIER JE GOOGLE SHEET LINK VOOR GITHUB PAGES
+         * DEFAULT_CONFIG — STANDAARD INGEBOUWDE GOOGLE SHEETS CSV-LINK
          * =========================================================================
          */
         const DEFAULT_CONFIG = {
-            sheetUrl: '',
+            sheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRYRYIPH_q6vtwFT6tG5xAZPL6a6o0EpexbYutVvH8NCEh0clNddru0pM4Nzh6_sUpX3YXse_Mk1anO/pub?output=csv',
             weatherCity: 'Brugge',
             weatherLat: 51.2093,
             weatherLon: 3.2247,
@@ -721,16 +624,12 @@
             messageRotateSeconds: 10
         };
 
-        const STORAGE_CONFIG_KEY = 'ab_tv_stage_config_v2';
-        const STORAGE_ITEMS_KEY  = 'ab_tv_stage_items_v2';
+        const STORAGE_CONFIG_KEY = 'ab_tv_stage_config_v3';
 
         /**
          * =========================================================================
          * 1. HARDWARE SCALE-TO-FIT VOOR 1920x1080 TV STAGE
          * =========================================================================
-         * Zorgt ervoor dat het vaste 1920x1080 ontwerp exact en zonder ooit af te
-         * snijden of te scrollen in elk tv-scherm, browservenster of OS-schaling
-         * (100%, 125%, 150%, 720p, 1080p, 4K) gecentreerd wordt weergegeven.
          */
         function scaleTvStage() {
             const stage = document.getElementById('tv-stage');
@@ -752,47 +651,14 @@
         }
 
         (function () {
-            function getOffsetISODate(daysOffset) {
-                const d = new Date();
-                d.setDate(d.getDate() + daysOffset);
-                const y = d.getFullYear();
-                const m = String(d.getMonth() + 1).padStart(2, '0');
-                const day = String(d.getDate()).padStart(2, '0');
-                return `${y}-${m}-${day}`;
-            }
-
-            function getDefaultLocalItems() {
-                return [
-                    { id: 'act-1', type: 'Activiteit', date: getOffsetISODate(1),  title: 'OUDERCONTACT RAPPORT EX1', text: '' },
-                    { id: 'act-2', type: 'Activiteit', date: getOffsetISODate(2),  title: 'KERSTONTBIJT OP SCHOOL', text: '' },
-                    { id: 'act-3', type: 'Activiteit', date: getOffsetISODate(19), title: 'START PERIODE DW2', text: '' },
-                    { id: 'act-4', type: 'Activiteit', date: getOffsetISODate(23), title: 'AB RADIO BIJ BOON', text: '' },
-                    { id: 'act-5', type: 'Activiteit', date: getOffsetISODate(34), title: 'INFOAVOND DERDE GRAAD', text: '' },
-                    { id: 'act-6', type: 'Activiteit', date: getOffsetISODate(48), title: 'PEDAGOGISCHE STUDIEDAG (VRIJAF)', text: '' },
-                    {
-                        id: 'msg-1',
-                        type: 'Bericht',
-                        date: getOffsetISODate(23),
-                        title: 'RAPPORT INDIENEN',
-                        text: 'Geef je rapport af op het secretariaat, ten laatste op vrijdag 8 januari!'
-                    },
-                    {
-                        id: 'msg-2',
-                        type: 'Bericht',
-                        date: getOffsetISODate(87),
-                        title: 'AB QUIZ OP 13 MAART',
-                        text: 'Schrijf je in voor de komende AB QUIZ via de website van de school.'
-                    }
-                ];
-            }
-
             function loadConfig() {
                 try {
                     const saved = localStorage.getItem(STORAGE_CONFIG_KEY);
                     if (!saved) return { ...DEFAULT_CONFIG };
                     const parsed = JSON.parse(saved);
+                    const savedUrl = typeof parsed.sheetUrl === 'string' ? parsed.sheetUrl.trim() : '';
                     return {
-                        sheetUrl: typeof parsed.sheetUrl === 'string' ? parsed.sheetUrl : DEFAULT_CONFIG.sheetUrl,
+                        sheetUrl: savedUrl || DEFAULT_CONFIG.sheetUrl,
                         weatherCity: parsed.weatherCity || DEFAULT_CONFIG.weatherCity,
                         weatherLat: Number.isFinite(Number(parsed.weatherLat)) ? Number(parsed.weatherLat) : DEFAULT_CONFIG.weatherLat,
                         weatherLon: Number.isFinite(Number(parsed.weatherLon)) ? Number(parsed.weatherLon) : DEFAULT_CONFIG.weatherLon,
@@ -804,23 +670,11 @@
                 }
             }
 
-            function loadLocalItems() {
-                try {
-                    const saved = localStorage.getItem(STORAGE_ITEMS_KEY);
-                    if (!saved) return getDefaultLocalItems();
-                    const parsed = JSON.parse(saved);
-                    return Array.isArray(parsed) ? parsed : getDefaultLocalItems();
-                } catch (e) {
-                    return getDefaultLocalItems();
-                }
-            }
-
             let config = loadConfig();
-            let localItems = loadLocalItems();
-
             let activeActivities = [];
             let activeMessages = [];
             let currentMessageIndex = 0;
+            let lastSuccessfulSyncTime = null;
 
             let sheetRefreshTimer = null;
             let messageRotateTimer = null;
@@ -905,7 +759,7 @@
 
             /**
              * =========================================================================
-             * 3. GOOGLE SHEETS URL-CONVERTER & CSV-PARSER
+             * 3. GOOGLE SHEETS URL-CONVERTER & ROBUUSTE CSV-PARSER
              * =========================================================================
              */
             function buildCandidateCsvUrls(rawUrl) {
@@ -946,21 +800,24 @@
                 const rows = [];
                 if (!csvText || !csvText.trim()) return rows;
 
-                const trimmedStart = csvText.trim().slice(0, 60).toLowerCase();
+                // Verwijder eventuele UTF-8 BOM
+                const cleanCsv = csvText.replace(/^\uFEFF/, '');
+
+                const trimmedStart = cleanCsv.trim().slice(0, 60).toLowerCase();
                 if (trimmedStart.startsWith('<!doctype html') || trimmedStart.startsWith('<html')) {
-                    throw new Error('De Google Sheet is nog niet openbaar gedeeld (ontving een loginpagina i.p.v. CSV).');
+                    throw new Error('De Google Sheet is niet publiek toegankelijk (ontving HTML i.p.v. CSV).');
                 }
 
-                const firstLine = csvText.split(/\r?\n/)[0] || '';
+                const firstLine = cleanCsv.split(/\r?\n/)[0] || '';
                 const delimiter = (firstLine.split(';').length > firstLine.split(',').length) ? ';' : ',';
 
                 let row = [];
                 let cell = '';
                 let inQuotes = false;
 
-                for (let i = 0; i < csvText.length; i++) {
-                    const ch = csvText[i];
-                    const next = csvText[i + 1];
+                for (let i = 0; i < cleanCsv.length; i++) {
+                    const ch = cleanCsv[i];
+                    const next = cleanCsv[i + 1];
 
                     if (ch === '"') {
                         if (inQuotes && next === '"') {
@@ -1037,7 +894,7 @@
                 for (const candidateUrl of candidates) {
                     try {
                         const separator = candidateUrl.includes('?') ? '&' : '?';
-                        const cacheBustedUrl = `${candidateUrl}${separator}_cb=${Date.now()}`;
+                        const cacheBustedUrl = `${candidateUrl}${separator}_t=${Date.now()}`;
                         const res = await fetch(cacheBustedUrl, { cache: 'no-store' });
                         if (!res.ok) {
                             throw new Error(`HTTP-status ${res.status}`);
@@ -1199,9 +1056,7 @@
                     const sunFallback = getWeatherInfo(1);
                     const rainFallback = getWeatherInfo(61);
                     todayIconEl.innerHTML = sunFallback.svg;
-                    todayDescEl.textContent = sunFallback.desc;
                     tomorrowIconEl.innerHTML = rainFallback.svg;
-                    tomorrowDescEl.textContent = rainFallback.desc;
                 }
 
                 try {
@@ -1228,7 +1083,7 @@
                         tomorrowDescEl.textContent = tomorrowInfo.desc;
                     }
                 } catch (err) {
-                    console.warn('Open-Meteo fallback actief:', err);
+                    console.warn('Weerbericht kon tijdelijk niet worden opgehaald:', err);
                 }
             }
 
@@ -1247,9 +1102,9 @@
             }
 
             /**
-             * Meet nauwkeurig de scrollWidth van elke activiteittitel binnen het 1920px stage
-             * en verlaagt de font-size stapsgewijs van 30px tot min. 18px zodat geen enkele
-             * titel ooit wordt afgekapt met ellipsis.
+             * Verkleint de lettergrootte van elke activiteittitel stapsgewijs van 30px
+             * tot min. 17px als de titel breder is dan de beschikbare rijbreedte,
+             * zodat geen enkele titel ooit wordt afgekapt.
              */
             function fitActivityTitles() {
                 const titleEls = document.querySelectorAll('.tv-act-title');
@@ -1259,7 +1114,7 @@
                     if (!container) return;
 
                     let currentSize = 30;
-                    const minSize = 18;
+                    const minSize = 17;
                     const maxWidth = container.clientWidth;
 
                     while (el.scrollWidth > maxWidth && currentSize > minSize) {
@@ -1279,7 +1134,7 @@
                         <div class="tv-act-row" style="flex:1;max-height:none;justify-content:center;text-align:center;">
                             <div>
                                 <p class="tv-act-title" style="font-size:32px;">GEEN KOMENDE ACTIVITEITEN</p>
-                                <p style="font-size:22px;color:#64748B;margin:8px 0 0 0;">Er staan momenteel geen toekomstige activiteiten gepland.</p>
+                                <p style="font-size:22px;color:#64748B;margin:8px 0 0 0;">Er staan momenteel geen toekomstige activiteiten in het overzicht.</p>
                             </div>
                         </div>
                     `;
@@ -1438,19 +1293,34 @@
                 renderCurrentMessage(false);
             }
 
-            async function refreshDashboardData() {
-                const rawUrl = (config.sheetUrl || '').trim();
-                if (!rawUrl) {
-                    applyItemsToDashboard(localItems);
-                    return;
-                }
+            function renderConnectionError(errMessage) {
+                const listEl = document.getElementById('activitiesList');
+                listEl.innerHTML = `
+                    <div class="tv-act-row" style="flex:1;max-height:none;justify-content:center;text-align:center;">
+                        <div>
+                            <p class="tv-act-title" style="font-size:30px;color:#B91C1C;">GEEN VERBINDING MET GOOGLE SHEETS</p>
+                            <p style="font-size:20px;color:#475569;margin:10px 0 0 0;">${escapeHtml(errMessage)}</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('messageTitle').textContent = 'GEGEVENS TIJDELIJK NIET BESCHIKBAAR';
+                document.getElementById('messageBody').textContent = 'Het scherm probeert automatisch opnieuw verbinding te maken met Google Sheets.';
+                document.getElementById('messageCounter').textContent = 'Bericht 0 van 0';
+                restartProgressBar();
+            }
 
+            async function refreshDashboardData() {
+                const rawUrl = (config.sheetUrl || DEFAULT_CONFIG.sheetUrl).trim();
                 try {
                     const sheetItems = await fetchGoogleSheetItems(rawUrl);
+                    lastSuccessfulSyncTime = new Date();
                     applyItemsToDashboard(sheetItems);
                 } catch (err) {
-                    console.warn('Fout bij ophalen Google Sheet, lokale items blijven actief:', err);
-                    applyItemsToDashboard(localItems);
+                    console.error('Fout bij ophalen Google Sheet:', err);
+                    // Alleen foutmelding tonen als er nog geen eerdere data op het scherm staat
+                    if (!lastSuccessfulSyncTime) {
+                        renderConnectionError(err.message || 'Controleer de internetverbinding of Sheet-link.');
+                    }
                 }
             }
 
@@ -1468,24 +1338,10 @@
                 const resetBtn = document.getElementById('resetAllBtn');
                 const toastEl = document.getElementById('modalToast');
 
-                const tabButtons = document.querySelectorAll('.settings-tab');
-                const tabPanels = document.querySelectorAll('.tab-panel');
-
                 const inputSheetUrl = document.getElementById('inputSheetUrl');
+                const lastSyncBadge = document.getElementById('lastSyncBadge');
                 const testSheetBtn = document.getElementById('testSheetBtn');
                 const sheetTestStatus = document.getElementById('sheetTestStatus');
-                const githubConfigPreview = document.getElementById('githubConfigPreview');
-                const copyGithubConfigBtn = document.getElementById('copyGithubConfigBtn');
-
-                const activeSheetNotice = document.getElementById('activeSheetNotice');
-                const newItemType = document.getElementById('newItemType');
-                const newItemDate = document.getElementById('newItemDate');
-                const newItemTitle = document.getElementById('newItemTitle');
-                const newItemBodyRow = document.getElementById('newItemBodyRow');
-                const newItemText = document.getElementById('newItemText');
-                const addLocalItemBtn = document.getElementById('addLocalItemBtn');
-                const localActivitiesList = document.getElementById('localActivitiesList');
-                const localMessagesList = document.getElementById('localMessagesList');
 
                 const inputCityName = document.getElementById('inputCityName');
                 const geocodeCityBtn = document.getElementById('geocodeCityBtn');
@@ -1502,115 +1358,6 @@
                     toastEl.classList.remove('hidden');
                 }
 
-                function updateGithubSnippetPreview() {
-                    const draftConfig = {
-                        sheetUrl: inputSheetUrl.value.trim(),
-                        weatherCity: inputCityName.value.trim() || 'Brugge',
-                        weatherLat: Number(inputLat.value) || DEFAULT_CONFIG.weatherLat,
-                        weatherLon: Number(inputLon.value) || DEFAULT_CONFIG.weatherLon,
-                        sheetRefreshMinutes: Math.max(1, Number(inputRefreshMin.value) || DEFAULT_CONFIG.sheetRefreshMinutes),
-                        messageRotateSeconds: Math.max(3, Number(inputRotateSec.value) || DEFAULT_CONFIG.messageRotateSeconds)
-                    };
-
-                    githubConfigPreview.textContent = `const DEFAULT_CONFIG = ${JSON.stringify(draftConfig, null, 4)};`;
-                }
-
-                function renderLocalItemsEditor() {
-                    const hasSheet = inputSheetUrl.value.trim().length > 0;
-                    activeSheetNotice.classList.toggle('hidden', !hasSheet);
-
-                    const acts = localItems.filter(it => it.type === 'Activiteit');
-                    const msgs = localItems.filter(it => it.type === 'Bericht');
-
-                    localActivitiesList.innerHTML = acts.length === 0
-                        ? '<p class="text-xs text-slate-400 italic">Geen lokale activiteiten.</p>'
-                        : acts.map(it => `
-                            <div class="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 flex items-center justify-between gap-2">
-                                <div class="min-w-0">
-                                    <span class="text-[11px] font-mono font-bold text-[#2B939F]">${escapeHtml(it.date)}</span>
-                                    <p class="text-xs font-bold text-[#12263A] truncate">${escapeHtml(it.title)}</p>
-                                </div>
-                                <button type="button" data-del-id="${escapeHtml(it.id)}" class="del-local-btn px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 cursor-pointer shrink-0">
-                                    Verwijder
-                                </button>
-                            </div>
-                        `).join('');
-
-                    localMessagesList.innerHTML = msgs.length === 0
-                        ? '<p class="text-xs text-slate-400 italic">Geen lokale berichten.</p>'
-                        : msgs.map(it => `
-                            <div class="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <p class="text-xs font-bold text-[#12263A] truncate">${escapeHtml(it.title)}</p>
-                                    <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">${escapeHtml(it.text)}</p>
-                                    ${it.date ? `<span class="text-[10px] font-mono text-slate-400">Tot: ${escapeHtml(it.date)}</span>` : ''}
-                                </div>
-                                <button type="button" data-del-id="${escapeHtml(it.id)}" class="del-local-btn px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 cursor-pointer shrink-0">
-                                    Verwijder
-                                </button>
-                            </div>
-                        `).join('');
-
-                    modal.querySelectorAll('.del-local-btn').forEach(btn => {
-                        btn.addEventListener('click', () => {
-                            const id = btn.getAttribute('data-del-id');
-                            localItems = localItems.filter(x => x.id !== id);
-                            renderLocalItemsEditor();
-                        });
-                    });
-                }
-
-                function switchTab(tabName) {
-                    tabButtons.forEach(btn => {
-                        const active = btn.getAttribute('data-tab') === tabName;
-                        btn.className = active
-                            ? 'settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-[#2B939F] text-[#12263A] bg-white cursor-pointer'
-                            : 'settings-tab px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-[#12263A] cursor-pointer';
-                    });
-                    tabPanels.forEach(panel => {
-                        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
-                    });
-                    if (tabName === 'items') renderLocalItemsEditor();
-                    if (tabName === 'sheet') updateGithubSnippetPreview();
-                }
-
-                tabButtons.forEach(btn => {
-                    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-                });
-
-                newItemType.addEventListener('change', () => {
-                    newItemBodyRow.classList.toggle('hidden', newItemType.value !== 'Bericht');
-                });
-
-                addLocalItemBtn.addEventListener('click', () => {
-                    const type = newItemType.value;
-                    const date = newItemDate.value;
-                    const title = newItemTitle.value.trim();
-                    const text = newItemText.value.trim();
-
-                    if (type === 'Activiteit' && (!date || !title)) {
-                        showToast('Vul voor een activiteit zowel een datum als een titel in.', true);
-                        return;
-                    }
-                    if (type === 'Bericht' && !title && !text) {
-                        showToast('Vul voor een bericht minstens een titel of berichttekst in.', true);
-                        return;
-                    }
-
-                    localItems.push({
-                        id: `local-${Date.now()}`,
-                        type,
-                        date,
-                        title: title.toUpperCase(),
-                        text
-                    });
-
-                    newItemTitle.value = '';
-                    newItemText.value = '';
-                    toastEl.classList.add('hidden');
-                    renderLocalItemsEditor();
-                });
-
                 geocodeCityBtn.addEventListener('click', async () => {
                     const query = inputCityName.value.trim();
                     if (!query) return;
@@ -1623,7 +1370,6 @@
                             inputCityName.value = place.name;
                             inputLat.value = place.latitude;
                             inputLon.value = place.longitude;
-                            updateGithubSnippetPreview();
                             showToast(`Coördinaten gevonden voor ${place.name} (${place.country || ''}).`);
                         } else {
                             showToast('Plaatsnaam niet gevonden. Vul zelf latitude en longitude in.', true);
@@ -1638,14 +1384,14 @@
                 testSheetBtn.addEventListener('click', async () => {
                     const url = inputSheetUrl.value.trim();
                     if (!url) {
-                        sheetTestStatus.textContent = 'Plak eerst een Google Sheets link.';
-                        sheetTestStatus.className = 'mt-2.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
+                        sheetTestStatus.textContent = 'Plak eerst een Google Sheets CSV-link.';
+                        sheetTestStatus.className = 'text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
                         sheetTestStatus.classList.remove('hidden');
                         return;
                     }
 
                     sheetTestStatus.textContent = 'Verbinding met Google Sheets testen...';
-                    sheetTestStatus.className = 'mt-2.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700';
+                    sheetTestStatus.className = 'text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700';
                     sheetTestStatus.classList.remove('hidden');
 
                     try {
@@ -1656,46 +1402,32 @@
                         const msgCount = items.filter(i => i.type === 'Bericht').length;
 
                         sheetTestStatus.textContent = `Verbonden! ${validActs} toekomstige activiteit(en) (van ${totalActs} in totaal) en ${msgCount} bericht(en) ingeladen.`;
-                        sheetTestStatus.className = 'mt-2.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+                        sheetTestStatus.className = 'text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
                     } catch (err) {
                         sheetTestStatus.textContent = `Koppeling mislukt: ${err.message}`;
-                        sheetTestStatus.className = 'mt-2.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200';
+                        sheetTestStatus.className = 'text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200';
                     }
-                });
-
-                copyGithubConfigBtn.addEventListener('click', () => {
-                    updateGithubSnippetPreview();
-                    const textToCopy = githubConfigPreview.textContent;
-                    const tempArea = document.createElement('textarea');
-                    tempArea.value = textToCopy;
-                    tempArea.style.position = 'fixed';
-                    tempArea.style.opacity = '0';
-                    document.body.appendChild(tempArea);
-                    tempArea.select();
-                    try {
-                        document.execCommand('copy');
-                        showToast('DEFAULT_CONFIG gekopieerd! Plak dit bovenaan het script in je index.html op GitHub.');
-                    } catch (e) {
-                        showToast('Selecteer en kopieer het codeblok handmatig.', true);
-                    }
-                    document.body.removeChild(tempArea);
-                });
-
-                [inputSheetUrl, inputCityName, inputLat, inputLon, inputRefreshMin, inputRotateSec].forEach(el => {
-                    el.addEventListener('input', updateGithubSnippetPreview);
                 });
 
                 function openModal() {
-                    inputSheetUrl.value = config.sheetUrl || '';
+                    inputSheetUrl.value = config.sheetUrl || DEFAULT_CONFIG.sheetUrl;
                     inputCityName.value = config.weatherCity || 'Brugge';
                     inputLat.value = config.weatherLat;
                     inputLon.value = config.weatherLon;
                     inputRefreshMin.value = config.sheetRefreshMinutes;
                     inputRotateSec.value = config.messageRotateSeconds;
-                    newItemDate.value = getOffsetISODate(1);
+
+                    if (lastSuccessfulSyncTime) {
+                        const hh = String(lastSuccessfulSyncTime.getHours()).padStart(2, '0');
+                        const mm = String(lastSuccessfulSyncTime.getMinutes()).padStart(2, '0');
+                        const ss = String(lastSuccessfulSyncTime.getSeconds()).padStart(2, '0');
+                        lastSyncBadge.textContent = `Laatst ververst om ${hh}:${mm}:${ss}`;
+                    } else {
+                        lastSyncBadge.textContent = 'Nog niet gesynchroniseerd';
+                    }
+
                     sheetTestStatus.classList.add('hidden');
                     toastEl.classList.add('hidden');
-                    switchTab('sheet');
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
                 }
@@ -1721,19 +1453,18 @@
 
                 resetBtn.addEventListener('click', () => {
                     localStorage.removeItem(STORAGE_CONFIG_KEY);
-                    localStorage.removeItem(STORAGE_ITEMS_KEY);
                     config = { ...DEFAULT_CONFIG };
-                    localItems = getDefaultLocalItems();
+                    lastSuccessfulSyncTime = null;
                     openModal();
                     restartTimers();
                     updateWeatherForecast();
                     refreshDashboardData();
-                    showToast('Standaardwaarden hersteld.');
+                    showToast('Standaard Google Sheets-link en instellingen hersteld.');
                 });
 
                 saveBtn.addEventListener('click', () => {
                     config = {
-                        sheetUrl: inputSheetUrl.value.trim(),
+                        sheetUrl: inputSheetUrl.value.trim() || DEFAULT_CONFIG.sheetUrl,
                         weatherCity: inputCityName.value.trim() || 'Brugge',
                         weatherLat: Number.isFinite(Number(inputLat.value)) ? Number(inputLat.value) : DEFAULT_CONFIG.weatherLat,
                         weatherLon: Number.isFinite(Number(inputLon.value)) ? Number(inputLon.value) : DEFAULT_CONFIG.weatherLon,
@@ -1743,12 +1474,12 @@
 
                     try {
                         localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config));
-                        localStorage.setItem(STORAGE_ITEMS_KEY, JSON.stringify(localItems));
                     } catch (e) {
                         console.warn('localStorage niet beschikbaar:', e);
                     }
 
                     currentMessageIndex = 0;
+                    lastSuccessfulSyncTime = null;
                     restartTimers();
                     updateWeatherForecast();
                     refreshDashboardData();
