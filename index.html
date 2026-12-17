@@ -222,40 +222,42 @@
             border-bottom: none;
         }
 
-        /* Lichtgrijze / turkoois getinte datumbadge links */
-        .tv-date-badge {
-            width: 82px;
-            height: 70px;
-            border-radius: 14px;
-            background-color: #EEF6F7;
-            border: 1px solid #D5EAEC;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+       /* Lichtgrijze / turkoois getinte datumbadge links */
+.tv-date-badge {
+    width: 68px;          /* <-- was 82px (compactere breedte) */
+    height: 58px;         /* <-- was 70px (compactere hoogte) */
+    margin-right: 32px;   /* <-- extra ruimte tot de tekst (werkt ook op oudere tv-browsers) */
+    border-radius: 12px;  /* <-- was 14px */
+    background-color: #EEF6F7;
+    border: 1px solid #D5EAEC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
 
-        .tv-date-badge.is-today {
-            background-color: #2B939F;
-            border-color: #2B939F;
-        }
+.tv-date-badge.is-today {
+    background-color: #2B939F;
+    border-color: #2B939F;
+}
 
-        .tv-badge-day {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: 30px;
-            font-weight: 800;
-            color: #0F172A;
-            line-height: 1;
-            font-variant-numeric: tabular-nums;
-        }
+.tv-badge-day {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 25px;      /* <-- was 30px (net iets compacter) */
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
 
         .tv-date-badge.is-today .tv-badge-day {
             color: #FFFFFF;
         }
 
         .tv-badge-month {
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 800;
             color: #2B939F;
             letter-spacing: 0.08em;
